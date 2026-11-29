@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAB.GO | HTAB</title><meta name="description" content="HTAB by TAB.GO"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="icon.png" alt="">TAB.GO</a><button class="lang" id="lb" onclick="tg()"></button></div></header>
+<button class="sd" id="sd" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})"><span data-k="sdl"></span><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="#e7e2dc" stroke-width="4"/><circle id="rg" cx="23" cy="23" r="20" fill="none" stroke="#e8650a" stroke-width="4" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="125.66" stroke-dashoffset="125.66"/><path d="M23 15v15M16 24l7 7 7-7" fill="none" stroke="#e8650a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><header><div class="wrap"><a class="brand" href="index.html"><img src="icon.png" alt="">TAB.GO</a><button class="lang" id="lb" onclick="tg()"></button></div></header>
 <div class="hero"><div class="wrap"><img src="icon.png" alt="HTAB"><h1 data-k="t1"></h1><p class="lead" data-k="l1"></p><p class="meta" data-k="ver"></p></div></div>
 <div class="wrap">
 <section><h2 data-k="h2a"></h2><p data-k="p2a"></p></section>
@@ -9,4 +9,4 @@
 </div>
 <div class="cta"><div class="wrap"><p class="meta" data-k="ver"></p><a class="btn" href="download.html" data-k="dl"></a><p class="meta" id="cn" style="margin-top:14px"></p></div></div>
 <footer><div class="wrap" data-k="c"></div></footer>
-<script src="app.js"></script><script>counter(document.getElementById("cn"))</script></body></html>
+<script src="app.js"></script><script>counter(document.getElementById("cn"))</script><script>function sp(){var h=document.documentElement.scrollHeight-innerHeight;var r=h>0?Math.min(1,scrollY/h):1;document.getElementById("rg").style.strokeDashoffset=125.66*(1-r)}addEventListener("scroll",sp);addEventListener("resize",sp);sp()</script></body></html>
