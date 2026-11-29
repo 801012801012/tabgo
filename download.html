@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAB.GO | HTAB</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="wrap"><a class="brand" href="index.html"><img src="icon.png" alt="">TAB.GO</a><button class="lang" id="lb" onclick="tg()"></button></div></header>
 <div class="wrap"><section style="border:0"><h1 data-k="dlh" style="font-size:30px"></h1><p class="meta" data-k="dls"></p>
-<div class="box"><p data-k="w" id="w"></p><div class="timer" id="t">10</div><button class="btn" id="b" disabled data-k="go"></button><div class="bar" id="bar"><i></i></div><p class="meta" id="st" style="margin-top:14px"></p><p class="meta" id="cn"></p></div>
+<div class="box"><p data-k="w" id="w"></p><div class="timer" id="t">10</div><button class="btn" id="b" disabled data-k="go"></button><div class="bar" id="bar"><i></i></div><p class="meta" id="st" style="margin-top:14px"></p><p class="meta" id="lg"></p><p class="meta" id="cn"></p></div>
 <h2 data-k="h3"></h2><ol data-l="st" style="padding-inline-start:24px"></ol>
 <p style="margin-top:22px"><a href="index.html" data-k="back"></a></p></section></div>
 <footer><div class="wrap" data-k="c"></div></footer>
 <script src="app.js"></script><script>
-var APK="https://github.com/801012801012/tabgo/releases/download/beta6c/HTAB-BETA-7.7b6c.apk";
-var n=10,t=document.getElementById("t"),b=document.getElementById("b");
-var iv=setInterval(function(){n--;t.textContent=n;if(n<=0){clearInterval(iv);t.style.display="none";document.getElementById("w").style.display="none";b.disabled=false}},1000);
-b.onclick=function(){if(b.disabled)return;var bar=document.getElementById("bar");bar.style.display="block";bar.firstChild.style.width="100%";bar.firstChild.style.transition="width 2s";document.getElementById("st").textContent=D[L].started;location.href=APK};
-counter(document.getElementById("cn"));
+var n=10,t=document.getElementById("t"),b=document.getElementById("b"),done=false;
+function unlock(){if(n<=0&&APK){t.style.display="none";document.getElementById("w").style.display="none";b.disabled=false}}
+var iv=setInterval(function(){if(n>0)n--;t.textContent=n;if(n<=0){clearInterval(iv);unlock()}},1000);
+loadRel(function(){if(!APK){document.getElementById("st").innerHTML='<a href="https://github.com/801012801012/tabgo/releases/latest">GitHub Releases</a>';return}unlock()});
+b.onclick=function(){if(b.disabled||!APK)return;var bar=document.getElementById("bar");bar.style.display="block";bar.firstChild.style.width="100%";bar.firstChild.style.transition="width 2s";document.getElementById("st").textContent=D[L].started;location.href=APK};
 </script></body></html>
