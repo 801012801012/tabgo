@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAB.GO | المتجر الرسمي</title>
+<meta name="description" content="TAB.GO - المتجر الرسمي. منتجات رقمية وتطبيقات بجودة عالية.">
+<style>
+:root{--bg:#0d0817;--card:#1a1130;--p:#8b5cf6;--p2:#c084fc;--t:#f5f0ff;--m:#a89cc8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+header{position:sticky;top:0;background:#0d0817ee;backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #2a1f47;z-index:5}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px;background:linear-gradient(90deg,var(--p),var(--p2));-webkit-background-clip:text;color:transparent}
+button{font:inherit;cursor:pointer;border:0}
+.lang{background:#2a1f47;color:var(--t);padding:6px 14px;border-radius:20px}
+.hero{text-align:center;padding:70px 20px 50px;background:radial-gradient(circle at 50% 0,#3b1d7a55,transparent 60%)}
+.hero h1{font-size:40px;margin-bottom:12px}
+.hero p{color:var(--m);max-width:520px;margin:0 auto 26px}
+.cta{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff;padding:13px 30px;border-radius:30px;font-weight:700;text-decoration:none;display:inline-block}
+section{padding:40px 20px;max-width:1000px;margin:auto}
+h2{margin-bottom:22px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.item{background:var(--card);border:1px solid #2a1f47;border-radius:18px;padding:22px}
+.ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--p),var(--p2));display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px}
+.item h3{margin-bottom:6px}
+.item p{color:var(--m);font-size:14px;margin-bottom:12px}
+.price{font-weight:800;color:var(--p2)}
+.item .buy{margin-top:12px;display:block;text-align:center;background:#2a1f47;color:var(--t);padding:9px;border-radius:12px;text-decoration:none}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;text-align:center}
+.feat div{padding:18px;border-radius:14px;background:#140d26}
+footer{text-align:center;color:var(--m);padding:30px 20px;border-top:1px solid #2a1f47;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="logo">TAB.GO</div><button class="lang" id="lb" onclick="tg()">English</button></header>
+<div class="hero">
+<h1 data-ar="مرحبًا بك في TAB.GO" data-en="Welcome to TAB.GO">مرحبًا بك في TAB.GO</h1>
+<p data-ar="المتجر الرسمي لتطبيقات ومنتجات رقمية مصنوعة بعناية. مجانية وبدون علامات مائية." data-en="The official store for carefully built apps and digital products. Free and watermark-free.">المتجر الرسمي لتطبيقات ومنتجات رقمية مصنوعة بعناية. مجانية وبدون علامات مائية.</p>
+<a class="cta" href="#products" data-ar="تصفح المنتجات" data-en="Browse products">تصفح المنتجات</a>
+</div>
+<section id="products">
+<h2 data-ar="المنتجات" data-en="Products">المنتجات</h2>
+<div class="grid">
+<div class="item"><div class="ic">🌐</div><h3 data-ar="HTAB بيتا" data-en="HTAB Beta">HTAB بيتا</h3><p data-ar="أنشئ موقعك وتطبيقك من الموبايل بدون برمجة." data-en="Build your website and app from your phone, no coding.">أنشئ موقعك وتطبيقك من الموبايل بدون برمجة.</p><span class="price" data-ar="مجاني" data-en="Free">مجاني</span><a class="buy" href="#contact" data-ar="احصل عليه" data-en="Get it">احصل عليه</a></div>
+<div class="item"><div class="ic">⚡</div><h3 data-ar="ملعب الأكواد" data-en="Code Playground">ملعب الأكواد</h3><p data-ar="جرّب HTML وCSS وJS وPython مباشرة." data-en="Try HTML, CSS, JS and Python live.">جرّب HTML وCSS وJS وPython مباشرة.</p><span class="price" data-ar="مجاني" data-en="Free">مجاني</span><a class="buy" href="#contact" data-ar="احصل عليه" data-en="Get it">احصل عليه</a></div>
+<div class="item"><div class="ic">📱</div><h3 data-ar="صانع التطبيقات" data-en="App Maker">صانع التطبيقات</h3><p data-ar="حوّل موقعك إلى APK في خطوات بسيطة." data-en="Turn your site into an APK in a few steps.">حوّل موقعك إلى APK في خطوات بسيطة.</p><span class="price" data-ar="قريبًا" data-en="Soon">قريبًا</span><a class="buy" href="#contact" data-ar="أعلمني" data-en="Notify me">أعلمني</a></div>
+</div>
+</section>
+<section>
+<h2 data-ar="لماذا TAB.GO؟" data-en="Why TAB.GO?">لماذا TAB.GO؟</h2>
+<div class="feat">
+<div>✔ <b data-ar="بدون علامة مائية" data-en="No watermark">بدون علامة مائية</b></div>
+<div>🔒 <b data-ar="آمن وموثوق" data-en="Safe and trusted">آمن وموثوق</b></div>
+<div>🚀 <b data-ar="سريع وخفيف" data-en="Fast and light">سريع وخفيف</b></div>
+</div>
+</section>
+<section id="contact">
+<h2 data-ar="تواصل معنا" data-en="Contact">تواصل معنا</h2>
+<p style="color:var(--m)" data-ar="تابعنا على تيك توك: @htab.11" data-en="Follow us on TikTok: @htab.11">تابعنا على تيك توك: @htab.11</p>
+</section>
+<footer>© 2026 TAB.GO</footer>
+<script>
+var ar=true;
+function tg(){ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=e.dataset[ar?'ar':'en']});
+document.getElementById('lb').textContent=ar?'English':'العربية'}
+</script>
+</body>
+</html>
