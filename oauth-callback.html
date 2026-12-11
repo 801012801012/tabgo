@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTAB — إتمام الدخول</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:0 auto;padding:32px 20px;text-align:center;line-height:2;color:#1b1013}h1{color:#b3123a;font-size:20px}a.btn{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:16px;background:#b3123a;color:#fff;text-decoration:none;font-weight:700}</style></head><body>
+<h1>بنرجّعك للتطبيق…</h1>
+<p id="st">لحظة واحدة.</p>
+<a class="btn" id="bk" href="#">افتح HTAB</a>
+<script>
+(function(){
+  var q = location.hash && location.hash.length > 1 ? location.hash.substring(1) : location.search.substring(1);
+  var p = {};
+  q.split('&').forEach(function(kv){ if(!kv) return; var i = kv.indexOf('='); p[decodeURIComponent(kv.slice(0,i))] = decodeURIComponent((kv.slice(i+1)||'').replace(/\+/g,' ')); });
+  var st = document.getElementById('st'), bk = document.getElementById('bk');
+  if (p.error) { st.textContent = 'الدخول ما تمّش: ' + p.error; return; }
+  var token = p.id_token || '';
+  var code = p.code || '';
+  if (!token && !code) { st.textContent = 'مفيش بيانات راجعة من جوجل.'; return; }
+  var deep = 'htabbeta://oauth?' + (token ? ('id_token=' + encodeURIComponent(token)) : ('code=' + encodeURIComponent(code))) + (p.state ? ('&state=' + encodeURIComponent(p.state)) : '');
+  bk.setAttribute('href', deep);
+  st.textContent = 'تمام. لو التطبيق ما فتحش لوحده، دوس الزرار.';
+  try { location.replace(deep); } catch (e) {}
+  setTimeout(function(){ try { location.href = deep; } catch(e){} }, 400);
+})();
+</script>
+</body></html>
