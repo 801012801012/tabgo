@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>النسخة الرسمية HTAB 8.3 نزلت | TAB.GO</title>
+<meta name="description" content="النسخة الرسمية من HTAB 8.3 نزلت: هوية جديدة، شاشة دخول، حماية من الإيميل الوهمي، ربط GitHub، وألوان كرمزي وأبيض. مفيش بيتا خلاص.">
+<meta name="theme-color" content="#B3122F">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="HTAB">TAB.GO</a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a class="on" href="news.html">اللي جديد</a>
+      <a href="download.html">التحميل</a>
+      <a class="btn hbtn" href="download.html" style="padding:9px 18px;font-size:15px">حمّل HTAB</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <p class="eyebrow">إعلان رسمي</p>
+    <h1>النسخة الرسمية HTAB <span data-ver>8.3</span> نزلت، ومفيش بيتا خلاص</h1>
+    <p class="meta">نُشر في 11 ديسمبر 2026 · النسخة <span data-ver>8.3</span> · أندرويد 5.0 وأحدث</p>
+
+    <p style="margin-top:22px">خلاص، HTAB بقى نسخة رسمية كاملة، وكل اللي فات كان تجربة بنتعلم منها. النسخة الجديدة مش تحديث صغير: الهوية اتغيّرت بالكامل، وشاشة الدخول اتبنت من الأول، وحماية الإيميل الوهمي بقت جوّا التطبيق نفسه، وربط GitHub بقى خطوة واضحة. وكل ده على نفس شهادة التوقيع، يعني النسخة الجديدة هتتركب فوق أي بيتا قديمة عندك من غير ما تحتاج تمسح حاجة.</p>
+
+    <div class="kv">
+      <div><b>الاسم:</b> HTAB</div>
+      <div><b>رقم النسخة:</b> <span data-ver>8.3</span></div>
+      <div><b>الحجم:</b> حوالي 1.3 ميجا</div>
+      <div><b>بيتركب فوق:</b> أي نسخة قديمة عندك</div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <h3>آخر إصدار: 8.3</h3>
+      <p style="color:var(--g);font-size:15.5px">نزّل 8.3 لو كنت على نسخة أقدم. (في 8.2 اتصلّحت مشكلة ظهور الشاشة القديمة لحظة فتح التطبيق.)</p>
+    </div>
+
+    <h2>هوية جديدة بالكامل</h2>
+    <p>اللون البرتقالي راح. التطبيق بقى كرمزي وأبيض، بخط Tajawal في كل الشاشات، وأيقونة جديدة بكل المقاسات. فيه وضع نهاري ووضع داكن، وكل حاجة متظبطة على الاتنين مش الداكن نسخة معكوسة من النهاري.</p>
+    <ul>
+      <li>ألوان كرمزي وأبيض في كل الشاشات والأزرار والكروت.</li>
+      <li>خط Tajawal بدل الخط القديم.</li>
+      <li>أيقونة جديدة، والاسم بقى HTAB.</li>
+      <li>سبليش افتتاحي جديد بالشعار.</li>
+    </ul>
+
+    <h2>شاشة دخول جديدة</h2>
+    <p>أول ما تفتح التطبيق هتلاقي شاشة دخول بثلاث طرق: جوجل، أو إيميل، أو GitHub. جوّاها تحذير لو كتبت إيميلك الحقيقي، وزرار صغير "ما هو GitHub؟" يشرحلك لو مش عارف الحاجة دي. ولو مش عايز تسجل بإيميل حقيقي، فيه مودال "إيميل وهمي" بيديك إيميل مؤقت على طول.</p>
+    <p class="muted">بصراحة: زرار جوجل مش تسجيل دخول رسمي من جوجل، لأنه محتاج سيرفر، وجوجل بتمنع تسجيل الدخول جوّا WebView. الزرار بيطلب منك إيميل Gmail وبيتحقق منه بنفس طريقة التحقق اللي تحت.</p>
+
+    <h2>حماية من الإيميل الوهمي</h2>
+    <p>دي الحاجة اللي بقت جوّا التطبيق ومش محتاجة نت:</p>
+    <ul>
+      <li>فحص صيغة الإيميل على طول.</li>
+      <li>قائمة جوّا التطبيق فيها 11,098 دومين إيميل مؤقت، ومعاها مطابقة الدومين الفرعي.</li>
+      <li>لما يكون فيه نت، فحص MX وA للدومين عن طريق DNS-over-HTTPS من dns.google، مجاني ومن غير مفتاح.</li>
+    </ul>
+    <p class="muted">اللي مش ممكن من غير سيرفر: إننا نثبت إن الصندوق موجود وبيخص اللي كاتبه، لأن ده محتاج نبعت كود تحقق على الإيميل نفسه. وكمان مش ممكن نمنع حد يكتب إيميل حقيقي مش بتاعه.</p>
+
+    <h2>ربط GitHub</h2>
+    <p>شاشة ربط GitHub بقت بالخطوات: تفتح GitHub، تعمل توكن، تلزقه في الخانة. التوكن بيتحقق منه لحظيًا عند GitHub، وبيتخزن مشفّر بمفتاح من الجهاز نفسه، مش نص مكشوف. ولو معندكش حساب GitHub، الشاشة فيها لينك التسجيل والخطوات.</p>
+    <p class="muted">نصيحة: اعمل توكن fine-grained بصلاحية read:user بس. التطبيق غلاف WebView، فأي حد عنده الجهاز ومصمم يقدر يوصل للتخزين.</p>
+
+    <h2>الرئيسية والإعلانات</h2>
+    <p>الرئيسية بست أيقونات كبيرة، وشريط سفلي ثابت (الرئيسية، المزيد، زرار +، الإعلانات). الكروت القديمة (الأدوات والتحديثات واللغة والتفعيل) اتنقلت لشيت "المزيد"، فمفيش وظيفة اتشالت.</p>
+    <p>الإعلانات داخلية بس، عن مميزات HTAB وتطبيقاته، ومفيش إعلانات شركات تانية. وبتتغير من غير تحديث للتطبيق، من ملف JSON على النت.</p>
+
+    <h2>كود التفعيل</h2>
+    <p>النسخة الكاملة بتتفعّل بكود. الكود بيشتغل على جهاز واحد، ومرة واحدة، وممكن يكون 7 أو 30 أو 365 يوم من لحظة التفعيل. مفيش خطة مجانية ولا حدود ساعات، ومفيش أي حاجة بتلمس بيانات كارت.</p>
+
+    <h2>اللي لسه ناقص</h2>
+    <p>نقولها بصراحة: تبويب "الجوائز" لسه شاشة فاضية، مفيش نظام جوائز وراه. الجرس بيفتح رسائل الدعم. ولما يبقى فيهم حاجة حقيقية هنعلن هنا.</p>
+
+    <h2>صور من النسخة الجديدة</h2>
+    <div class="shots">
+      <div class="shot"><img src="shot-1.png" alt="الرئيسية"><div class="cap">الرئيسية</div></div>
+      <div class="shot"><img src="shot-2.png" alt="بناء موقع"><div class="cap">بناء الموقع</div></div>
+      <div class="shot"><img src="shot-3.png" alt="المحرر"><div class="cap">شاشة الدخول</div></div>
+    </div>
+
+    <div class="band">
+      <h2>نزّل النسخة الرسمية</h2>
+      <p>HTAB <b data-ver>8.3</b> لأندرويد 5.0 وأحدث. نفس شهادة التوقيع، فبتتركب فوق القديم.</p>
+      <div class="row"><a class="btn btn-ghost" href="download.html">حمّل HTAB</a></div>
+      <div class="count" data-count-wrap>عدد مرات التحميل: <b data-count>...</b></div>
+    </div>
+
+    <p style="margin-bottom:40px"><a href="index.html">← رجوع للرئيسية</a></p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 TAB.GO</span>
+    <span><a href="index.html">الرئيسية</a> · <a href="download.html">التحميل</a></span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
