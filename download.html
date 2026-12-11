@@ -1,14 +1,96 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAB.GO | HTAB</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="icon.png" alt="">TAB.GO</a><button class="lang" id="lb" onclick="tg()"></button></div></header>
-<div class="wrap"><section style="border:0"><h1 data-k="dlh" style="font-size:30px"></h1><p class="meta" data-k="dls"></p>
-<div class="box"><p data-k="w" id="w"></p><div class="timer" id="t">10</div><button class="btn" id="b" disabled data-k="go"></button><div class="bar" id="bar"><i></i></div><p class="meta" id="st" style="margin-top:14px"></p><p class="meta" id="lg"></p><p class="meta" id="cn"></p></div>
-<h2 data-k="h3"></h2><ol data-l="st" style="padding-inline-start:24px"></ol>
-<p style="margin-top:22px"><a href="index.html" data-k="back"></a></p></section></div>
-<footer><div class="wrap" data-k="c"></div></footer>
-<script src="app.js"></script><script>
-var n=10,t=document.getElementById("t"),b=document.getElementById("b"),done=false;
-function unlock(){if(n<=0&&APK){t.style.display="none";document.getElementById("w").style.display="none";b.disabled=false}}
-var iv=setInterval(function(){if(n>0)n--;t.textContent=n;if(n<=0){clearInterval(iv);unlock()}},1000);
-loadRel(function(){if(!APK){document.getElementById("st").innerHTML='<a href="https://github.com/801012801012/tabgo/releases/latest">GitHub Releases</a>';return}unlock()});
-b.onclick=function(){if(b.disabled||!APK)return;var bar=document.getElementById("bar");bar.style.display="block";bar.firstChild.style.width="100%";bar.firstChild.style.transition="width 2s";document.getElementById("st").textContent=D[L].started;location.href=APK};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحميل HTAB | TAB.GO</title>
+<meta name="description" content="حمّل النسخة الرسمية من HTAB لأندرويد.">
+<meta name="theme-color" content="#B3122F">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="HTAB">TAB.GO</a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="news.html">اللي جديد</a>
+      <a class="on" href="download.html">التحميل</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">التحميل</p>
+    <h1 style="font-size:32px;font-weight:800">تحميل HTAB</h1>
+    <p class="sub" style="color:var(--g);margin-top:6px">النسخة الرسمية <b data-ver>8.3</b> لأندرويد 5.0 وأحدث.</p>
+
+    <div class="box">
+      <p style="color:var(--g);font-size:15px">التحميل هيفتح لما العدّاد يخلص.</p>
+      <div class="timer" id="t">10</div>
+      <button class="btn" id="b" disabled>حمّل الآن</button>
+      <div class="bar" id="bar"><i></i></div>
+      <p style="color:var(--g);font-size:15px;margin-top:14px" id="st"></p>
+      <p style="color:var(--g);font-size:14px" data-note></p>
+      <p style="color:var(--g);font-size:14px" data-count-wrap>عدد مرات التحميل: <b data-count>...</b></p>
+    </div>
+
+    <h2 style="margin-top:34px">طريقة التثبيت</h2>
+    <ol class="steps">
+      <li>اضغط "حمّل الآن" واستنى التحميل يخلص.</li>
+      <li>افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.</li>
+      <li>لو التليفون سألك، اسمح بالتثبيت من المصدر ده (مصادر غير معروفة).</li>
+      <li>اضغط تثبيت.</li>
+    </ol>
+
+    <div class="callout">
+      <h3>قبل ما تسأل</h3>
+      <p style="color:var(--g);font-size:15.5px">النسخة الجديدة بنفس شهادة التوقيع، فهتتركب فوق أي نسخة قديمة وبياناتك هتفضل زي ما هي. النسخة الكاملة بتتفعّل بكود، والكود بيشتغل على جهاز واحد.</p>
+    </div>
+
+    <p style="margin:26px 0 40px"><a href="index.html">← رجوع للرئيسية</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 TAB.GO</span>
+    <span><a href="index.html">الرئيسية</a> · <a href="news.html">اللي جديد</a></span>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
+var n = 10, t = document.getElementById("t"), b = document.getElementById("b"), started = false;
+function unlock() {
+  if (n <= 0 && APK) { t.style.display = "none"; b.disabled = false; }
+}
+var iv = setInterval(function () {
+  if (n > 0) n--;
+  t.textContent = n;
+  if (n <= 0) { clearInterval(iv); unlock(); }
+}, 1000);
+loadRel(function () {
+  if (!APK) {
+    document.getElementById("st").innerHTML = '<a href="https://github.com/801012801012/tabgo/releases/latest">صفحة الإصدارات على GitHub</a>';
+    return;
+  }
+  unlock();
+});
+b.onclick = function () {
+  if (b.disabled || !APK || started) return;
+  started = true;
+  var bar = document.getElementById("bar");
+  bar.style.display = "block";
+  bar.firstChild.style.width = "100%";
+  document.getElementById("st").textContent = "بدأ التحميل. افتح الملف من التنزيلات عشان تثبته.";
+  location.href = APK;
+};
+</script>
+</body>
+</html>
