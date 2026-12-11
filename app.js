@@ -21,7 +21,7 @@ function loadRel(cb) {
     });
     if (VER) setText("[data-ver]", VER);
     if (NOTE) setText("[data-note]", NOTE);
-    if (N) setText("[data-count]", arNum(N)); else hideCounter();
+    setText("[data-count]", arNum(N));
     if (cb) cb();
   }).catch(function () { hideCounter(); if (cb) cb(); });
 }
