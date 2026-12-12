@@ -19,7 +19,9 @@ function loadRel(cb) {
       N += x.download_count || 0;
       if (!APK && /\.apk$/i.test(x.name)) APK = x.browser_download_url;
     });
-    if (VER) setText("[data-ver]", VER);
+    if (VER) { setText("[data-ver]", VER);
+      var t = document.querySelector("title[data-ver-title]");
+      if (t) document.title = t.getAttribute("data-ver-title").replace("{ver}", VER); }
     if (NOTE) setText("[data-note]", NOTE);
     setText("[data-count]", arNum(N));
     if (cb) cb();
