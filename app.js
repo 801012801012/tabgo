@@ -1,6 +1,6 @@
 /* TAB.GO site: version, release note and the real download counter come straight from GitHub Releases */
 var VER = "", APK = "", NOTE = "", N = 0;
-var API = "https://api.github.com/repos/801012801012/tabgo/releases/latest";
+var API = "https://api.github.com/repos/801012801012/tabgo/releases?per_page=100";
 
 function setText(sel, val) {
   document.querySelectorAll(sel).forEach(function (e) { e.textContent = val; });
@@ -12,18 +12,23 @@ function hideCounter() {
   document.querySelectorAll("[data-count-wrap]").forEach(function (e) { e.style.display = "none"; });
 }
 function loadRel(cb) {
-  fetch(API).then(function (r) { return r.json(); }).then(function (j) {
-    VER = (j.name || j.tag_name || "").replace(/^HTAB\s*/i, "").trim();
-    NOTE = (j.body || "").split("\n")[0].replace(/^[-*\s]+/, "").trim();
-    (j.assets || []).forEach(function (x) {
-      N += x.download_count || 0;
-      if (!APK && /\.apk$/i.test(x.name)) APK = x.browser_download_url;
+  fetch(API).then(function (r) { return r.json(); }).then(function (list) {
+    if (!Array.isArray(list)) list = [];
+    var live = list.filter(function (x) { return x && !x.draft && !x.prerelease; });
+    var cur = live[0] || {};
+    VER = (cur.name || cur.tag_name || "").replace(/^HTAB\s*/i, "").trim();
+    NOTE = (cur.body || "").split("\n")[0].replace(/^[-*#\s]+/, "").trim();
+    live.forEach(function (rel) {
+      (rel.assets || []).forEach(function (x) {
+        N += x.download_count || 0;
+        if (!APK && rel === cur && /\.apk$/i.test(x.name)) APK = x.browser_download_url;
+      });
     });
     if (VER) { setText("[data-ver]", VER);
       var t = document.querySelector("title[data-ver-title]");
       if (t) document.title = t.getAttribute("data-ver-title").replace("{ver}", VER); }
     if (NOTE) setText("[data-note]", NOTE);
-    setText("[data-count]", arNum(N));
+    if (N > 0) setText("[data-count]", arNum(N)); else hideCounter();
     if (cb) cb();
   }).catch(function () { hideCounter(); if (cb) cb(); });
 }
