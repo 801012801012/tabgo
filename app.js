@@ -20,9 +20,10 @@ function loadRel(cb) {
     var cur = live[0] || {};
     VER = (cur.name || cur.tag_name || "").replace(/^HTAB\s*/i, "").trim();
     NOTE = (cur.body || "").split("\n")[0].replace(/^[-*#\s]+/, "").trim();
+    var total = 0;
     live.forEach(function (rel) {
       (rel.assets || []).forEach(function (x) {
-        N += x.download_count || 0;
+        total += x.download_count || 0;
         if (!APK && rel === cur && /\.apk$/i.test(x.name)) APK = x.browser_download_url;
       });
     });
@@ -30,8 +31,7 @@ function loadRel(cb) {
       var t = document.querySelector("title[data-ver-title]");
       if (t) document.title = t.getAttribute("data-ver-title").replace("{ver}", VER); }
     if (NOTE) setText("[data-note]", NOTE);
-    N = BASE + N;
-    setText("[data-count]", arNum(N));
+    setText("[data-count]", arNum(BASE + total));
     if (cb) cb();
   }).catch(function () { hideCounter(); if (cb) cb(); });
 }
