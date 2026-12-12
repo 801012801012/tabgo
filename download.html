@@ -39,7 +39,9 @@
     <p class="sub" style="color:var(--g);margin-top:6px">النسخة الرسمية <b>10.0</b> لأندرويد 5.0 وأحدث.</p>
 
     <div class="box">
-      <button class="btn" id="b" type="button">تحميل الآن</button>
+      <p id="cdHint" style="color:var(--g);font-size:15px">التحميل هيفتح لما العدّاد يخلص.</p>
+      <div class="timer" id="t">10</div>
+      <button class="btn" id="b" type="button" disabled>تحميل الآن</button>
       <p style="color:var(--g);font-size:14px;margin-top:12px" data-note>أحدث إصدار</p>
       <p style="color:var(--g);font-size:14px" data-count-wrap>عدد مرات التحميل: <b data-count>203</b></p>
     </div>
@@ -100,8 +102,20 @@
 <script>
 (function () {
   var APK = "https://gofile.io/d/qwkaG3va";
-  var b = document.getElementById("b");
-  if (b) b.onclick = function () { location.href = APK; };
+  var t = document.getElementById("t"), b = document.getElementById("b"), hint = document.getElementById("cdHint");
+  var n = 10;
+  if (t) t.textContent = n;
+  if (b) b.disabled = true;
+  var iv = setInterval(function () {
+    n--;
+    if (n <= 0) {
+      clearInterval(iv);
+      if (t) { t.textContent = "0"; t.style.display = "none"; }
+      if (hint) hint.style.display = "none";
+      if (b) b.disabled = false;
+    } else if (t) { t.textContent = n; }
+  }, 1000);
+  if (b) b.onclick = function () { if (b.disabled) return; location.href = APK; };
   if (typeof loadRel === "function") loadRel(function () {});
 })();
 </script>
