@@ -39,12 +39,8 @@
     <p class="sub" style="color:var(--g);margin-top:6px">النسخة الرسمية <b>10.0</b> لأندرويد 5.0 وأحدث.</p>
 
     <div class="box">
-      <p style="color:var(--g);font-size:15px">التحميل هيفتح لما العدّاد يخلص.</p>
-      <div class="timer" id="t">10</div>
-      <button class="btn" id="b" disabled>تحميل الآن</button>
-      <div class="bar" id="bar"><i></i></div>
-      <p style="color:var(--g);font-size:15px;margin-top:14px" id="st"></p>
-      <p style="color:var(--g);font-size:14px" data-note>أحدث إصدار</p>
+      <button class="btn" id="b" type="button">تحميل الآن</button>
+      <p style="color:var(--g);font-size:14px;margin-top:12px" data-note>أحدث إصدار</p>
       <p style="color:var(--g);font-size:14px" data-count-wrap>عدد مرات التحميل: <b data-count>203</b></p>
     </div>
 
@@ -102,31 +98,12 @@
 </footer>
 <script src="app.js"></script>
 <script>
-var n = 10, t = document.getElementById("t"), b = document.getElementById("b"), started = false;
-function unlock() {
-  if (n <= 0 && APK) { t.style.display = "none"; b.disabled = false; }
-}
-var iv = setInterval(function () {
-  if (n > 0) n--;
-  t.textContent = n;
-  if (n <= 0) { clearInterval(iv); unlock(); }
-}, 1000);
-loadRel(function () {
-  if (!APK) { APK = "https://gofile.io/d/qwkaG3va"; }
-    document.getElementById("st").innerHTML = '<a href="https://github.com/801012801012/tabgo/releases/latest">صفحة الإصدارات على GitHub</a>';
-    return;
-  }
-  unlock();
-});
-b.onclick = function () {
-  if (b.disabled || !APK || started) return;
-  started = true;
-  var bar = document.getElementById("bar");
-  bar.style.display = "block";
-  bar.firstChild.style.width = "100%";
-  document.getElementById("st").textContent = "بدأ التحميل. افتح الملف من التنزيلات عشان تثبته.";
-  location.href = "https://gofile.io/d/qwkaG3va"; /* 10.0 */
-};
+(function () {
+  var APK = "https://gofile.io/d/qwkaG3va";
+  var b = document.getElementById("b");
+  if (b) b.onclick = function () { location.href = APK; };
+  if (typeof loadRel === "function") loadRel(function () {});
+})();
 </script>
 </body>
 </html>
