@@ -12,6 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.shots figure{margin:0;background:#fff;border:1px solid #ececec;border-radius:14px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{font-size:12.5px;color:var(--g);padding:8px 10px;line-height:1.7}
+@media(max-width:560px){.shots{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -29,7 +36,7 @@
   <div class="wrap">
     <p class="eyebrow">التحميل</p>
     <h1 style="font-size:32px;font-weight:800">تحميل HTAB</h1>
-    <p class="sub" style="color:var(--g);margin-top:6px">النسخة الرسمية <b data-ver>9.7.10</b> لأندرويد 5.0 وأحدث.</p>
+    <p class="sub" style="color:var(--g);margin-top:6px">النسخة الرسمية <b>10.0</b> لأندرويد 5.0 وأحدث.</p>
 
     <div class="box">
       <p style="color:var(--g);font-size:15px">التحميل هيفتح لما العدّاد يخلص.</p>
@@ -39,6 +46,35 @@
       <p style="color:var(--g);font-size:15px;margin-top:14px" id="st"></p>
       <p style="color:var(--g);font-size:14px" data-note>أحدث إصدار</p>
       <p style="color:var(--g);font-size:14px" data-count-wrap>عدد مرات التحميل: <b data-count>203</b></p>
+    </div>
+
+    <h2 style="margin-top:34px">ما الجديد في 10.0</h2>
+    <ul class="steps">
+      <li>الربط بالكمبيوتر: تفتح كاميرا تليفونك، تصوّر الكيو آر اللي على شاشة الكمبيوتر، والربط بيتم لوحده من غير أي كود تكتبه.</li>
+      <li>دليل مصوّر من ٤ خطوات جوه شاشة الربط بيشرح الطريقة كلها.</li>
+      <li>تطبيق كمبيوتر بيفتح على طول من غير تسجيل دخول: بيعرض كيو آر، تمسحه من تليفونك، والكمبيوتر يدخل على حسابك لوحده.</li>
+      <li>شاشات التطبيق القديمة رجعت زي ما هي، والأدوات الجديدة بقت جوه كل شاشة: كود QR للينك، فحص الموقع، مولّد ألوان، سجل النسخ، واختيار الأيقونات.</li>
+      <li>في الملف الشخصي: سطر «الأجهزة المرتبطة» وزرار «إدارة الأجهزة والربط».</li>
+    </ul>
+
+    <div class="shots">
+      <figure><img src="shot-10-1.jpg" alt="شاشة ربط الكمبيوتر"><figcaption>الكمبيوتر بيفتح على كود QR من غير تسجيل دخول.</figcaption></figure>
+      <figure><img src="shot-10-2.jpg" alt="شاشة الربط على التليفون"><figcaption>من تليفونك: اختار الكمبيوتر المستني وابعت حسابك.</figcaption></figure>
+      <figure><img src="shot-10-3.jpg" alt="الأجهزة المرتبطة في الملف الشخصي"><figcaption>الملف الشخصي: الأجهزة المرتبطة وزرار إدارة الربط.</figcaption></figure>
+      <figure><img src="shot-10-4.jpg" alt="دليل الربط خطوة 1"><figcaption>دليل مصوّر من ٤ خطوات جوه التطبيق.</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:34px">نزّل النسختين</h2>
+    <div class="box">
+      <h3 style="margin:0 0 6px">نسخة الموبايل (أندرويد)</h3>
+      <p style="color:var(--g);font-size:15px">HTAB 10.0 · أندرويد 5.0 وأحدث · نفس شهادة التوقيع فهتتركب فوق نسختك.</p>
+      <p style="margin:14px 0 0"><a class="btn" href="https://gofile.io/d/pL5qriry">تحميل نسخة الموبايل (APK)</a></p>
+    </div>
+    <div class="box">
+      <h3 style="margin:0 0 6px">نسخة الكمبيوتر (ويندوز)</h3>
+      <p style="color:var(--g);font-size:15px">HTAB 10.0 للكمبيوتر · ملف مضغوط ١٠٨ ميجا، تفكّه وتشغّل HTAB.exe.</p>
+      <p style="color:var(--g);font-size:14px">بصراحة: النسخة دي اتجربت كنفس الكود على لينكس. لسه ما اشتغلتش على ويندوز حقيقي، فلو ظهرت مشكلة قول لنا.</p>
+      <p style="margin:14px 0 0"><a class="btn" href="https://gofile.io/d/jSBiAxc3">تحميل نسخة الكمبيوتر (ZIP)</a></p>
     </div>
 
     <h2 style="margin-top:34px">طريقة التثبيت</h2>
@@ -76,7 +112,7 @@ var iv = setInterval(function () {
   if (n <= 0) { clearInterval(iv); unlock(); }
 }, 1000);
 loadRel(function () {
-  if (!APK) {
+  if (!APK) { APK = "https://gofile.io/d/pL5qriry"; }
     document.getElementById("st").innerHTML = '<a href="https://github.com/801012801012/tabgo/releases/latest">صفحة الإصدارات على GitHub</a>';
     return;
   }
@@ -89,7 +125,7 @@ b.onclick = function () {
   bar.style.display = "block";
   bar.firstChild.style.width = "100%";
   document.getElementById("st").textContent = "بدأ التحميل. افتح الملف من التنزيلات عشان تثبته.";
-  location.href = APK;
+  location.href = "https://gofile.io/d/pL5qriry"; /* 10.0 */
 };
 </script>
 </body>
