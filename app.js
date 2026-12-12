@@ -1,5 +1,7 @@
 /* TAB.GO site: version, release note and the real download counter come straight from GitHub Releases */
 var VER = "", APK = "", NOTE = "", N = 0;
+/* عداد التحميلات: أساس 200 + كل تحميل حقيقي، تراكمي على التطبيق كله ومبيتصفرش مع أي إصدار */
+var BASE = 200;
 var API = "https://api.github.com/repos/801012801012/tabgo/releases?per_page=100";
 
 function setText(sel, val) {
@@ -28,7 +30,8 @@ function loadRel(cb) {
       var t = document.querySelector("title[data-ver-title]");
       if (t) document.title = t.getAttribute("data-ver-title").replace("{ver}", VER); }
     if (NOTE) setText("[data-note]", NOTE);
-    if (N > 0) setText("[data-count]", arNum(N)); else hideCounter();
+    N = BASE + N;
+    setText("[data-count]", arNum(N));
     if (cb) cb();
   }).catch(function () { hideCounter(); if (cb) cb(); });
 }
