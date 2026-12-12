@@ -35,4 +35,4 @@ function loadRel(cb) {
     if (cb) cb();
   }).catch(function () { hideCounter(); if (cb) cb(); });
 }
-loadRel();
+if (!window.__tgLoaded) { window.__tgLoaded = 1; loadRel(); }
