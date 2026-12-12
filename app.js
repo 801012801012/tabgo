@@ -26,7 +26,7 @@ function loadRel(cb) {
         if (!APK && rel === cur && /\.apk$/i.test(x.name)) APK = x.browser_download_url;
       });
     });
-    if (VER) { setText("[data-ver]", VER);
+    if (VER) { setText("[data-ver]", VER);  /* الرقم مكتوب في الصفحة؛ ده تحديث أمان بس ومش بيفضي حاجة */
       var t = document.querySelector("title[data-ver-title]");
       if (t) document.title = t.getAttribute("data-ver-title").replace("{ver}", VER); }
     if (NOTE) setText("[data-note]", NOTE);
