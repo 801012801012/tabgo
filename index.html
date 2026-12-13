@@ -137,5 +137,44 @@
   </div>
 </footer>
 <script src="app.js"></script>
+<script>
+/* TAB.GO — قفل النسخة: لو علم القفل اتقلب، الصفحة كلها بتبقى صفحة «النسخة اتقفلت» */
+(function () {
+  var SB = 'https://krqhpqbhhmjalzryfhva.supabase.co';
+  var K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtycWhwcWJoaG1qYWx6cnlmaHZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Nzc4MzksImV4cCI6MjExMjA1MzgzOX0.jV9wY3-cJ2UIgsBKI3gD4i_dIQA3gDJjwLK_w9tkmAQ';
+  var done = false;
+  function lock() {
+    if (done) return;
+    done = true;
+    try {
+      document.head.innerHTML = '<title>HTAB — النسخة اتقفلت</title>';
+      document.body.innerHTML = '';
+      document.title = 'HTAB — النسخة اتقفلت';
+      var wrap = document.createElement('div');
+      wrap.setAttribute('style', 'position:fixed;top:0;right:0;bottom:0;left:0;background:#0e0a1f;color:#fff;'
+        + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;'
+        + 'text-align:center;font-family:system-ui,Tahoma,sans-serif;direction:rtl');
+      wrap.innerHTML = '<div style="width:80px;height:80px;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#4c1d95);'
+        + 'display:flex;align-items:center;justify-content:center;font:900 28px system-ui">H</div>'
+        + '<div style="font:800 22px system-ui">النسخة اتقفلت</div>'
+        + '<div style="font:400 14px system-ui;opacity:.75;max-width:340px;line-height:1.9">صاحب التطبيق قفل النسخة دي. '
+        + 'مفيش تحميل ومفيش صفحات شغالة لحد ما تتفتح تاني.</div>';
+      document.body.appendChild(wrap);
+    } catch (e) {}
+  }
+  function check() {
+    try {
+      fetch(SB + '/rest/v1/htab_flags?k=eq.kill&select=v', {
+        headers: { apikey: K, Authorization: 'Bearer ' + K }, cache: 'no-store'
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rows) {
+          if (rows && rows[0] && rows[0].v && rows[0].v.locked === true) lock();
+        }).catch(function () {});
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check);
+  else check();
+})();
+</script>
 </body>
 </html>
