@@ -1,111 +1,113 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="color-scheme" content="light">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تحميل HTAB | TAB.GO</title>
-<meta name="description" content="تحميل النسخة الرسمية من HTAB لأندرويد.">
-<meta name="theme-color" content="#B3122F">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
-.shots figure{margin:0;background:#fff;border:1px solid #ececec;border-radius:14px;overflow:hidden}
-.shots img{display:block;width:100%;height:auto}
-.shots figcaption{font-size:12.5px;color:var(--g);padding:8px 10px;line-height:1.7}
-@media(max-width:560px){.shots{grid-template-columns:1fr}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAB.GO - التنزيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ff4d4d;
+            --dark-navy: #0a192f;
+            --white: #ffffff;
+            --yellow: #ffd700;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--dark-navy) url('https://www.transparenttextures.com/patterns/stardust.png'); color: var(--white); line-height: 1.6; padding-top: 34px; }
+        
+        header { padding: 40px 20px 20px 20px; text-align: center; }
+        .logo-wrapper { position: relative; width: 80px; margin: 0 auto 10px; }
+        .logo-box { background: var(--primary-red); width: 80px; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; }
+        .santa-hat { position: absolute; top: -35px; left: -10px; width: 100px; height: 50px; z-index: 10; }
+        
+        nav { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        nav a { color: var(--white); text-decoration: none; padding: 5px 10px; }
+        nav a.active { color: var(--primary-red); font-weight: bold; }
+        
+        main { padding: 40px 20px; text-align: center; max-width: 600px; margin: 0 auto; }
+        .timer-circle { width: 120px; height: 120px; border: 5px solid var(--primary-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; margin: 20px auto; }
+        .btn-download { background: var(--primary-red); color: white; padding: 15px 30px; border-radius: 50px; text-decoration: none; display: inline-block; font-weight: bold; border: none; cursor: pointer; }
+        .btn-download:disabled { background: #555; cursor: not-allowed; }
+        
+        .card { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; margin-top: 20px; text-align: start; }
+        .yellow-card { border: 1px solid var(--yellow); color: var(--yellow); }
+        ol { padding-right: 20px; }
+        
+        footer { text-align: center; padding: 40px 20px; font-size: 0.9em; }
+        footer a { color: var(--white); margin: 0 10px; text-decoration: none; }
+    </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="icon.png" alt="HTAB">TAB.GO</a>
-    <nav>
-      <a href="index.html">الرئيسية</a>
-      <a href="news.html">اللي جديد</a>
-      <a class="on" href="download.html">التحميل</a>
-    </nav>
-  </div>
-</header>
 
-<section>
-  <div class="wrap">
-    <p class="eyebrow">التحميل</p>
-    <h1 style="font-size:32px;font-weight:800">تحميل HTAB</h1>
-    <p class="sub" style="color:var(--g);margin-top:6px">النسخة الرسمية <b>10.1</b> لأندرويد 5.0 وأحدث.</p>
+    <header>
+        <div class="logo-wrapper">
+            <svg class="santa-hat" viewBox="0 0 100 50">
+                <path d="M10 40 Q 50 0 90 40 L 80 50 L 20 50 Z" fill="#ff4d4d"/>
+                <rect x="15" y="40" width="70" height="10" rx="5" fill="white"/>
+                <circle cx="90" cy="35" r="8" fill="white"/>
+            </svg>
+            <div class="logo-box">H</div>
+        </div>
+        <h1>HTAB</h1>
+        <p>«Build · Create · Innovate»</p>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="download.html" class="active">التنزيل</a>
+            <a href="news.html">الجديد</a>
+            <a href="features.html">المميزات</a>
+        </nav>
+    </header>
 
-    <div class="box">
-      <p id="cdHint" style="color:var(--g);font-size:15px">التحميل هيفتح لما العدّاد يخلص.</p>
-      <div class="timer" id="t">10</div>
-      <button class="btn" id="b" type="button" disabled>تحميل الآن</button>
-      <p style="color:var(--g);font-size:14px;margin-top:12px" data-note>أحدث إصدار</p>
-      <p style="color:var(--g);font-size:14px" data-count-wrap>عدد مرات التحميل: <b data-count>203</b></p>
-    </div>
+    <main>
+        <h2>تحميل HTAB</h2>
+        <p>النسخة الرسمية <span data-ver>10.1</span> أندرويد 5.0 وأحدث</p>
+        
+        <div id="timer" class="timer-circle">10</div>
+        <a id="downloadBtn" href="https://github.com/801012801012/tabgo/releases/download/v10.1/HTAB-10.1.apk" class="btn-download" style="pointer-events: none; opacity: 0.5;">تحميل الآن</a>
+        
+        <div data-count-wrap style="margin-top:20px;">عدد مرات التحميل: <span data-count>200</span></div>
+        <p style="font-size: 0.8em; opacity: 0.8; margin-top: 5px;">الدخول بالعضوية على السيرفر، والتحقق بيتم على حسابك.</p>
 
-    <h2 style="margin-top:34px">ما الجديد في 10.1</h2>
-    <ul class="steps">
-      <li><b>إصلاح الدخول والعضويات:</b> التحقق بقى على السيرفر، والعضوية مابقتش تنزل لتحت بعد الدخول أو الخروج، ومفيش قراءة لجدول الحسابات من التطبيق.</li>
-      <li><b>حماية إضافية:</b> تقييد محاولات الدخول الغلط، تسجيل المحاولات، وقفل النسخة لما تتحول لبايظة.</li>
-      <li>شاشات التطبيق القديمة رجعت زي ما هي، والأدوات الجديدة بقت جوه كل شاشة: كود QR للينك، فحص الموقع، مولّد ألوان، سجل النسخ، واختيار الأيقونات.</li>
-    </ul>
+        <div class="card">
+            <h3>طريقة التثبيت</h3>
+            <ol>
+                <li>اضغط تحميل الآن واستنى العدّاد يخلص</li>
+                <li>افتح الملف من إشعار التنزيل أو من مجلد التنزيلات</li>
+                <li>لو التليفون سألك اسمح بالتثبيت من المصدر (مصادر غير معروفة)</li>
+                <li>اضغط تثبيت</li>
+            </ol>
+        </div>
 
-    <h2 style="margin-top:34px">تحميل النسخة</h2>
-    <div class="box">
-      <h3 style="margin:0 0 6px">نسخة الموبايل (أندرويد)</h3>
-      <p style="color:var(--g);font-size:15px">HTAB 10.1 · أندرويد 5.0 وأحدث · نفس شهادة التوقيع فهتتركب فوق نسختك.</p>
-      <p style="margin:14px 0 0"><a class="btn" href="https://github.com/801012801012/tabgo/releases/download/v10.1/HTAB-10.1.apk">تحميل نسخة الموبايل (APK)</a></p>
-    </div>
+        <div class="card yellow-card">
+            <h3>قبل ما تنسى</h3>
+            <p>النسخة الجديدة بتحل محل القديمة. نزّلها فوق أي نسخة قديمة وبياناتك بتفضل في نفس التطبيق.</p>
+        </div>
+    </main>
 
-    <h2 style="margin-top:34px">طريقة التثبيت</h2>
-    <ol class="steps">
-      <li>اضغط "تحميل الآن" واستنى التحميل يخلص.</li>
-      <li>افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.</li>
-      <li>لو التليفون سألك، اسمح بالتثبيت من المصدر ده (مصادر غير معروفة).</li>
-      <li>اضغط تثبيت.</li>
-    </ol>
+    <footer>
+        <p>© 2026 TAB.GO</p>
+        <a href="index.html">الرئيسية</a> | <a href="privacy.html">الخصوصية</a> | <a href="terms.html">الشروط</a>
+    </footer>
 
-    <div class="callout">
-      <h3>قبل ما تسأل</h3>
-      <p style="color:var(--g);font-size:15.5px">النسخة الجديدة بنفس شهادة التوقيع، فهتتركب فوق أي نسخة قديمة وبياناتك هتفضل زي ما هي. النسخة الكاملة بتتفعّل بكود، والكود بيشتغل على جهاز واحد.</p>
-    </div>
-
-    <p style="margin:26px 0 40px"><a href="index.html">← رجوع للرئيسية</a></p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 TAB.GO</span>
-    <span><a href="index.html">الرئيسية</a> · <a href="news.html">اللي جديد</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span>
-  </div>
-</footer>
-<script src="app.js"></script>
-<script>
-(function () {
-  var APK = "https://github.com/801012801012/tabgo/releases/download/v10.1/HTAB-10.1.apk";
-  var t = document.getElementById("t"), b = document.getElementById("b"), hint = document.getElementById("cdHint");
-  var n = 10;
-  if (t) t.textContent = n;
-  if (b) b.disabled = true;
-  var iv = setInterval(function () {
-    n--;
-    if (n <= 0) {
-      clearInterval(iv);
-      if (t) { t.textContent = "0"; t.style.display = "none"; }
-      if (hint) hint.style.display = "none";
-      if (b) b.disabled = false;
-    } else if (t) { t.textContent = n; }
-  }, 1000);
-  if (b) b.onclick = function () { if (b.disabled) return; location.href = APK; };
-  if (typeof loadRel === "function") loadRel(function () {});
-})();
-</script>
-<script>
+    <script>
+        let count = 10;
+        const timerDisplay = document.getElementById('timer');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const interval = setInterval(() => {
+            count--;
+            if (count > 0) {
+                timerDisplay.innerText = count;
+            } else {
+                clearInterval(interval);
+                timerDisplay.style.display = 'none';
+                downloadBtn.style.pointerEvents = 'auto';
+                downloadBtn.style.opacity = '1';
+                downloadBtn.innerText = 'تحميل الآن';
+            }
+        }, 1000);
+    </script>
+    <script src="app.js"></script>
+    <script>
 /* TAB.GO — قفل النسخة: لو علم القفل اتقلب، الصفحة كلها بتبقى صفحة «النسخة اتقفلت» */
 (function () {
   var SB = 'https://krqhpqbhhmjalzryfhva.supabase.co';
