@@ -1,4 +1,5 @@
 :root{
+  color-scheme:light;
   --cr:#C82251;--cr-d:#9E163C;--cr-soft:#FFF1F5;--cr-line:#F6D6E0;
   --ink:#1B1114;--g:#6C5A60;--bg:#fff;--soft:#FBF7F8;--line:#F0E4E7;
   --radius:18px;--shadow:0 10px 30px rgba(158,22,60,.10);
