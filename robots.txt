@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://801012801012.github.io/tabgo/sitemap.xml
