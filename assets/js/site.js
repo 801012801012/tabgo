@@ -93,17 +93,23 @@
     });
   }
 
+  function cached(app) {
+    try { var v = localStorage.getItem('tabgo-count-' + app); return v === null ? 0 : (parseInt(v, 10) || 0); } catch (e) { return 0; }
+  }
+  function store(app, v) {
+    try { localStorage.setItem('tabgo-count-' + app, String(v)); } catch (e) {}
+  }
   function loadCounts() {
     Object.keys(COUNTERS).forEach(function (app) {
       var cfg = COUNTERS[app];
-      paint(app, 0);
+      var last = cached(app);
+      paint(app, last);
       fetch(API + '/get/' + COUNTER_NS + '/' + cfg.key, { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
-          if (j && typeof j.value === 'number') paint(app, j.value);
-          else paint(app, 0);
+          if (j && typeof j.value === 'number') { store(app, j.value); paint(app, j.value); }
         })
-        .catch(function () { paint(app, 0); });
+        .catch(function () {});
     });
   }
 
@@ -113,7 +119,7 @@
     try {
       fetch(API + '/hit/' + COUNTER_NS + '/' + cfg.key, { cache: 'no-store', keepalive: true })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && typeof j.value === 'number') paint(app, j.value); })
+        .then(function (j) { if (j && typeof j.value === 'number') { store(app, j.value); paint(app, j.value); } })
         .catch(function () {});
     } catch (e) {}
   }
