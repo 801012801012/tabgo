@@ -1,3 +1,4 @@
+html,body{overflow-x:clip}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/cairo-400-arabic.woff2') format('woff2');}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/cairo-400-latin.woff2') format('woff2');}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/cairo-600-arabic.woff2') format('woff2');}
