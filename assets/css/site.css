@@ -1582,7 +1582,11 @@ html, body { overflow-x: clip; }
 .tg-foot .links{display:flex;gap:16px;color:var(--muted);font-size:.86rem}
 .tg-foot .copy{border-top:1px solid var(--border);padding:14px 0;text-align:center;color:var(--muted);font-size:.82rem}
 @media (max-width:979px){
-  .tg-nav{display:none}
+  .tg-bar{flex-wrap:wrap;padding:8px 0 10px;row-gap:8px}
+  .tg-nav{order:4;flex:1 1 100%;display:flex;overflow-x:auto;gap:16px;padding-bottom:4px;scrollbar-width:none}
+  .tg-nav::-webkit-scrollbar{display:none}
+  .tg-nav a[aria-current="page"]::after{display:none}
+  .tg-search{order:3;flex:1 1 100%;max-width:none;margin:0}
   .tg-search{max-width:none}
   .tg-hero-card{grid-template-columns:1fr;padding:26px 22px}
   .tg-phone{order:-1;min-height:250px}
