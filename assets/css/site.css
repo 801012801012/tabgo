@@ -1593,3 +1593,16 @@ html, body { overflow-x: clip; }
   .tg-about{grid-template-columns:1fr;text-align:center}
   .tg-about img{margin:0 auto}
 }
+
+/* fix: keep the header usable on narrow phones (logo must not shrink) */
+.tg-logo{flex:0 0 auto;white-space:nowrap}
+.tg-search{flex:1 1 160px;min-width:0}
+.tg-tools{flex:0 0 auto}
+@media (max-width:720px){
+  .tg-bar{flex-wrap:wrap;padding:8px 0 10px;row-gap:8px}
+  .tg-search{order:3;flex:1 1 100%;max-width:none;margin:0}
+  .tg-logo img{height:32px}
+  .tg-tools{margin-inline-start:auto}
+  .tg-hero-stats{flex-wrap:wrap;gap:12px}
+  .tg-hero-copy h1{font-size:1.55rem}
+}
