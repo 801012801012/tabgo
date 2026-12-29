@@ -304,7 +304,8 @@
   }
 
   function initCounters() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), makeOdometer);
+    /* numbers render as plain text: the odometer reels mis-measured their line
+       height on some layouts and showed the wrong digits (e.g. 842 for 248). */
   }
 
   /* ---------------- download buttons: Download Ring ---------------- */
