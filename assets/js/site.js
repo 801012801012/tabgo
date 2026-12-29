@@ -6,9 +6,9 @@
   var LANG_KEY = 'tabgo.lang';
   var COUNTER_NS = 'tabgo-site-v2';
   var COUNTERS = {
-    htab: { base: 248, key: 'htab' },
-    ht5: { base: 9, key: 'ht5' },
-    nobeasy: { base: 402, key: 'nobeasy' }
+    htab: { base: 244, key: 'htab' },
+    ht5: { base: 5, key: 'ht5' },
+    nobeasy: { base: 398, key: 'nobeasy' }
   };
   var API = 'https://abacus.jasoncameron.dev';
 
