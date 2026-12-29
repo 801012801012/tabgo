@@ -1465,3 +1465,42 @@ html, body { overflow-x: clip; }
 @supports not (overflow-x: clip) { html, body { overflow-x: hidden; } }
 .site-header, main, .site-footer { overflow-x: clip; }
 @media (max-width: 979px) { .nav { position: fixed; inset-inline-end: 0; max-width: min(80vw, 320px); } }
+
+/* fix: the kit stepper (.step/.steps) was overriding the install steps on download.html */
+.steps-wrap .steps { display: grid; justify-items: stretch; gap: 10px; counter-reset: step; }
+.steps-wrap .step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  place-items: stretch;
+  gap: 12px;
+  width: auto;
+  height: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: none;
+  touch-action: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+.steps-wrap .step:hover,
+.steps-wrap .step:active { background: color-mix(in srgb, var(--bg-elev) 88%, transparent); color: inherit; scale: 1; }
+.steps-wrap .step > div { min-width: 0; }
+.steps-wrap .step .num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--grad-soft);
+  color: var(--brand);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: .85rem;
+}
+.steps-wrap .step .num::before { counter-increment: step; content: counter(step); }
+.steps-wrap .step h3 { font-size: .96rem; font-weight: 800; margin: 0 0 2px; }
+.steps-wrap .step p { margin: 0; font-size: .9rem; color: var(--muted); }
