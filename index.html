@@ -369,6 +369,8 @@
 </button>
 <script>
 (function(){
+  /* ليلة رأس السنة: نبدأ بالوضع الليلي (لو الزائر مختارش وضع قبل كده) عشان الفيديو يبان */
+  try { if(!localStorage.getItem('tabgo.theme')) localStorage.setItem('tabgo.theme','dark'); } catch(e){}
   var root   = document.getElementById('ny27');
   var bg     = document.getElementById('ny27-bg');
   var vid    = document.getElementById('ny27-video');
