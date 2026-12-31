@@ -133,14 +133,14 @@
   #ny27-greet.ny27-show .ny27-ar{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .46s both}
 
   /* ---------- زر الصوت ---------- */
-  #ny27-sound{position:fixed;top:12px;left:12px;z-index:80;width:38px;height:38px;padding:0;
+  #ny27-sound{position:absolute;top:12px;left:12px;z-index:5;width:34px;height:34px;padding:0;
     display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
     border:1px solid rgba(255,255,255,.20);background:rgba(10,14,24,.72);color:#eaf1ff;
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     box-shadow:0 10px 26px -12px rgba(0,0,0,.85);-webkit-tap-highlight-color:transparent;
     transition:transform .15s ease,background .2s ease,border-color .2s ease}
   #ny27-sound:active{transform:scale(.94)}
-  #ny27-sound svg{width:18px;height:18px;flex:none}
+  #ny27-sound svg{width:16px;height:16px;flex:none}
   #ny27-sound.ny27-playing{border-color:rgba(16,185,129,.5);color:#c6f7dd}
   #ny27-sound.ny27-hint{animation:ny27-hint 2s ease-in-out infinite}
   @keyframes ny27-hint{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}50%{box-shadow:0 0 0 10px rgba(16,185,129,0)}}
@@ -186,6 +186,9 @@
 <section id="ny27" dir="rtl" aria-label="عد تنازلي لسنة 2027">
   <canvas id="ny27-canvas" aria-hidden="true"></canvas>
   <div class="ny27-ring" aria-hidden="true"></div>
+  <button id="ny27-sound" type="button" aria-pressed="false" aria-label="كتم الصوت">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ny27-wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="ny27-x" d="M17 9.5l4 5M21 9.5l-4 5" style="display:none"/></svg>
+</button>
   <div class="ny27-inner">
     <div class="ny27-eyebrow"><span class="ny27-dot"></span><span data-ar="تاب جو · ليلة رأس السنة" data-en="TAB.GO · New Year's Eve">تاب جو · ليلة رأس السنة</span></div>
     <h2 class="ny27-title" data-ar="باقي على 2027" data-en="Counting down to 2027">باقي على 2027</h2>
@@ -362,9 +365,7 @@
     <div class="ny27-ar">كل سنة وأنت طيب 🤍</div>
   </div>
 </div>
-<button id="ny27-sound" type="button" aria-pressed="false" aria-label="كتم الصوت">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ny27-wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="ny27-x" d="M17 9.5l4 5M21 9.5l-4 5" style="display:none"/></svg>
-</button>
+
 <script>
 (function(){
   /* ليلة رأس السنة: نبدأ بالوضع الليلي (لو الزائر مختارش وضع قبل كده) عشان الفيديو يبان */
