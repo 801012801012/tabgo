@@ -477,7 +477,14 @@
     startFireworks();
     unlockSounds(); trySong();
     setTimeout(function(){ if(greet) greet.classList.add('ny27-fade'); }, 12000);
-    setTimeout(function(){ if(greet) greet.style.display = 'none'; }, 28000);
+    setTimeout(function(){ if(greet) greet.style.display = 'none'; }, 14000);
+    var dismiss = function(){
+      if(!greet) return;
+      greet.classList.add('ny27-fade');
+      setTimeout(function(){ greet.style.display = 'none'; }, 1400);
+      document.removeEventListener('pointerdown', dismiss); document.removeEventListener('touchstart', dismiss);
+    };
+    document.addEventListener('pointerdown', dismiss); document.addEventListener('touchstart', dismiss);
   }
 
   /* ---------- جزيئات الكارت ---------- */
