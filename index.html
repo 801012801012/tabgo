@@ -27,134 +27,407 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261229g">
 </head>
 <body>
-<div id="ny27-bg" aria-hidden="true">
-  <video id="ny27-video" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="assets/ny2027/poster.jpg"></video>
-  <div class="ny27-scrim"></div>
-</div>
 <style id="ny27-style">
-  /* الخلفية لازم تبان تحت المحتوى: لون الصفحة على html بس */
-  html{background-color:var(--bg,#05070d)}
+  html{background:#000}
+  html.ny27-waiting,html.ny27-waiting body{overflow:hidden !important;height:100%}
   body{background:transparent !important}
-  /* ---------- خلفية الفيديو ---------- */
-  #ny27-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#05070d url("assets/ny2027/poster.jpg") center/cover no-repeat}
+  #ny27-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#000;opacity:0;transition:opacity 1.6s ease}
+  body.ny27-live #ny27-bg{opacity:1;z-index:99980;pointer-events:none}
+  body.ny27-site #ny27-bg{z-index:-1}
+  @keyframes ny27-sitein{from{opacity:0}to{opacity:1}}
+  body.ny27-site > *:not(#ny27-bg):not(#ny27-stage):not(#ny27-fw):not(#ny27-sound):not(#ny27-demo-badge):not(#ny27-again):not(script):not(style):not(link):not(meta){animation:ny27-sitein .9s ease both}
   #ny27-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   #ny27-bg .ny27-scrim{position:absolute;inset:0;
-    background:
-      linear-gradient(180deg, rgba(6,10,20,.46) 0%, rgba(6,10,20,.26) 38%, rgba(6,10,20,.58) 100%),
-      radial-gradient(130% 100% at 50% 0%, rgba(6,10,20,0) 30%, rgba(6,10,20,.42) 100%)}
-  html[data-theme="light"] #ny27-bg .ny27-scrim{background:
-      linear-gradient(180deg, rgba(246,248,253,.66) 0%, rgba(246,248,253,.60) 42%, rgba(246,248,253,.74) 100%)}
-  html[data-theme="light"] #ny27-bg{background-color:#eef1f8}
+    background:linear-gradient(180deg, rgba(4,7,14,.52) 0%, rgba(4,7,14,.20) 34%, rgba(4,7,14,.30) 62%, rgba(4,7,14,.66) 100%)}
   #ny27-bg.ny27-novideo #ny27-video{display:none}
+  #ny27-bg.ny27-novideo{background:#05070d url("assets/ny2027/poster.jpg") center/cover no-repeat}
 
-  /* ---------- كارت العد ---------- */
-  #ny27{position:relative;isolation:isolate;overflow:hidden;margin:18px 0 0;padding:24px 18px 26px;
-    border-radius:26px;border:1px solid rgba(255,255,255,.10);
-    background:
-      radial-gradient(760px 300px at 84% -30%, rgba(90,120,255,.30), transparent 62%),
-      radial-gradient(620px 260px at 8% 130%, rgba(16,185,129,.22), transparent 66%),
-      radial-gradient(420px 220px at 50% -10%, rgba(245,198,107,.10), transparent 70%),
-      linear-gradient(160deg,rgba(21,26,43,.92) 0%,rgba(16,20,34,.94) 46%,rgba(11,13,20,.96) 100%);
-    color:#fff;font-family:var(--font-head,'Cairo','Tajawal',system-ui,sans-serif);
-    -webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
-    backdrop-filter:blur(6px)}
-  #ny27 *{box-sizing:border-box}
-  #ny27 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9}
-  #ny27 .ny27-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;text-align:center}
-  #ny27 .ny27-eyebrow{display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:12px;font-weight:700;color:#c9d3ee;
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
-  #ny27 .ny27-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:ny27-pulse 2.4s ease-out infinite}
-  @keyframes ny27-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-  #ny27 h2.ny27-title{margin:14px 0 4px;font-size:clamp(16px,4.2vw,21px);font-weight:800;color:#f3f6ff;letter-spacing:-.01em}
-  #ny27 .ny27-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px auto 0;max-width:620px}
-  #ny27 .ny27-cell{position:relative;border-radius:16px;padding:12px 4px 10px;
-    background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
-    border:1px solid rgba(255,255,255,.12);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 14px 34px -18px rgba(0,0,0,.85)}
-  #ny27 .ny27-cell::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:0;
-    background:radial-gradient(120% 70% at 50% -20%, rgba(16,185,129,.20), transparent 62%)}
-  #ny27 .ny27-num{position:relative;z-index:1;font-size:clamp(26px,8.4vw,54px);line-height:1;font-weight:900;
+  /* ================= شاشة العد ================= */
+  #ny27-stage{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;
+    background:transparent;color:#fff;font-family:var(--font-head,'Cairo','Tajawal',system-ui,sans-serif);
+    text-align:center;padding:26px;-webkit-tap-highlight-color:transparent;
+    transition:opacity 1.2s ease}
+  #ny27-stage::before{content:"";position:absolute;inset:0;z-index:0;
+    background:radial-gradient(120% 80% at 50% 42%, #0a0d16 0%, #000 62%, #000 100%);
+    transition:opacity 1.1s ease}
+  #ny27-stage.ny27-flip::before{opacity:0}
+  #ny27-stage .ny27-inner,#ny27-stage .ny27-greet{position:relative;z-index:1}
+  #ny27-stage.ny27-reveal{opacity:0;pointer-events:none}
+  #ny27-stage .ny27-inner{width:100%;max-width:900px;transition:opacity .55s ease,transform .55s ease}
+  #ny27-stage.ny27-flip .ny27-inner{opacity:0;transform:translateY(-18px);pointer-events:none}
+
+  #ny27-stage .ny27-eyebrow{display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:12.5px;font-weight:700;
+    letter-spacing:.04em;color:#93a0bd}
+  #ny27-stage .ny27-dot{width:6px;height:6px;border-radius:50%;background:#f6c453;
+    box-shadow:0 0 14px rgba(246,196,83,.85)}
+  #ny27-stage .ny27-clock{display:flex;align-items:flex-start;justify-content:center;
+    gap:clamp(4px,1.6vw,18px);margin:clamp(20px,4.5vh,38px) 0 0;direction:ltr}
+  #ny27-stage .ny27-unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(56px,17vw,140px)}
+  #ny27-stage .ny27-unit b{font-size:clamp(46px,14vw,112px);line-height:.92;font-weight:900;letter-spacing:-.03em;
     font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
-    background:linear-gradient(180deg,#ffffff 30%,#eef4ff 62%,#c3f0da 100%);
+    background:linear-gradient(180deg,#ffffff 30%,#f7e7c0 78%,#e7c98a 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-    filter:drop-shadow(0 0 18px rgba(16,185,129,.36));transition:transform .18s ease}
-  #ny27 .ny27-num.ny27-tick{transform:scale(1.055)}
-  #ny27 .ny27-lab{position:relative;z-index:1;margin-top:7px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
-    font-size:clamp(10px,2.9vw,13px);font-weight:700;color:#bcc8e4;letter-spacing:.01em}
-  #ny27 .ny27-note{margin-top:14px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:12px;color:#9aa8c8;font-weight:600}
-  #ny27 .ny27-brand{display:block;margin-top:6px;font-size:10px;letter-spacing:.34em;color:rgba(255,255,255,.40);font-weight:800}
-  #ny27 .ny27-done{display:none;padding:6px 0 2px;min-height:186px;flex-direction:column;justify-content:center;align-items:center}
-  #ny27.ny27-celebrate .ny27-done{display:flex;animation:ny27-in .9s cubic-bezier(.2,.9,.2,1) both}
-  #ny27.ny27-celebrate .ny27-grid,#ny27.ny27-celebrate h2.ny27-title,#ny27.ny27-celebrate .ny27-note{display:none}
-  @keyframes ny27-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-  #ny27 .ny27-done-title{font-size:clamp(20px,6.2vw,36px);font-weight:900;letter-spacing:-.02em;direction:ltr;
-    background:linear-gradient(180deg,#ffffff,#e9fff4 58%,#8ee0ab);-webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;animation:ny27-glow 3.4s ease-in-out infinite}
-  @keyframes ny27-glow{0%,100%{filter:drop-shadow(0 0 10px rgba(16,185,129,.25))}50%{filter:drop-shadow(0 0 24px rgba(16,185,129,.5))}}
-  #ny27 .ny27-done-sub{margin-top:10px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:clamp(13px,3.6vw,16px);color:#c6d3ec;font-weight:600}
-  #ny27 .ny27-ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;
-    border:1px solid rgba(16,185,129,.35);opacity:0;z-index:0;pointer-events:none}
-  #ny27.ny27-celebrate .ny27-ring{animation:ny27-ring 3.6s ease-out infinite}
-  @keyframes ny27-ring{0%{transform:scale(.4);opacity:.55}100%{transform:scale(2.2);opacity:0}}
-  @media (min-width:640px){
-    #ny27{padding:32px 26px 32px}
-    #ny27 .ny27-grid{gap:14px;margin-top:20px}
-    #ny27 .ny27-cell{border-radius:20px;padding:18px 8px 14px}
-    #ny27 h2.ny27-title{margin-top:16px}
-  }
+    filter:drop-shadow(0 0 26px rgba(246,196,83,.22))}
+  #ny27-stage .ny27-unit b.ny27-tick{animation:ny27-tick .38s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes ny27-tick{0%{transform:scale(1)}42%{transform:scale(1.075)}100%{transform:scale(1)}}
+  #ny27-stage .ny27-unit i{font-style:normal;margin-top:12px;
+    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
+    font-size:clamp(10px,2.7vw,13.5px);font-weight:700;color:#78839c;letter-spacing:.1em}
+  #ny27-stage .ny27-sep{font-size:clamp(26px,7.5vw,68px);line-height:1;font-weight:800;color:#2b3145;
+    margin-top:clamp(6px,1.6vw,14px)}
+  #ny27-stage .ny27-note{margin-top:clamp(20px,4vh,32px);
+    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
+    font-size:12.5px;color:#6b7590;font-weight:600;letter-spacing:.02em}
+  #ny27-stage .ny27-rule{width:46px;height:1px;margin:22px auto 0;
+    background:linear-gradient(90deg,transparent,rgba(246,196,83,.55),transparent)}
+  #ny27-stage .ny27-brand{margin-top:16px;font-size:9.5px;letter-spacing:.46em;color:rgba(255,255,255,.26);font-weight:800}
 
-  /* ---------- الصواريخ ---------- */
-  #ny27-fw{position:fixed;inset:0;width:100%;height:100%;z-index:62;pointer-events:none;opacity:0;transition:opacity .8s ease}
+  /* زر الصوت على شاشة العد */
+  #ny27-pre{margin:clamp(24px,4.5vh,38px) auto 0;display:inline-flex;align-items:center;gap:10px;
+    padding:13px 20px;border-radius:999px;border:1px solid rgba(246,196,83,.42);cursor:pointer;
+    background:linear-gradient(180deg,rgba(246,196,83,.16),rgba(246,196,83,.06));color:#ffe9b8;
+    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:14px;font-weight:800;line-height:1;
+    box-shadow:0 0 0 0 rgba(246,196,83,.4);animation:ny27-pulse 2.1s ease-in-out infinite;
+    transition:transform .15s ease,background .25s ease,border-color .25s ease,color .25s ease}
+  #ny27-pre:active{transform:scale(.97)}
+  #ny27-pre svg{width:18px;height:18px;flex:none}
+  #ny27-pre.ny27-ready{animation:none;border-color:rgba(16,185,129,.55);color:#c6f7dd;
+    background:linear-gradient(180deg,rgba(16,185,129,.16),rgba(16,185,129,.05));box-shadow:none}
+  @keyframes ny27-pulse{0%,100%{box-shadow:0 0 0 0 rgba(246,196,83,.42)}55%{box-shadow:0 0 0 13px rgba(246,196,83,0)}}
+  #ny27-stage .ny27-hint{display:block;margin-top:11px;
+    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:11px;font-weight:600;color:#5d6782}
+
+  /* ================= شاشة الاحتفال ================= */
+  #ny27-stage .ny27-greet{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:26px;opacity:0;pointer-events:none;
+    background:radial-gradient(62% 44% at 50% 48%, rgba(0,0,0,.66) 0%, rgba(0,0,0,.34) 52%, rgba(0,0,0,0) 100%)}
+  #ny27-stage.ny27-flip .ny27-greet{opacity:1}
+  #ny27-stage .ny27-year{font-size:clamp(78px,23vw,178px);line-height:.86;font-weight:900;letter-spacing:-.045em;
+    background:linear-gradient(178deg,#fffdf6 16%,#ffe9b0 52%,#e0b969 88%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 8px 34px rgba(0,0,0,.6)) drop-shadow(0 0 56px rgba(246,196,83,.4));transform:translateY(64px);opacity:0;direction:ltr}
+  #ny27-stage .ny27-hny{margin-top:16px;font-size:clamp(15px,4.6vw,34px);font-weight:800;letter-spacing:.34em;
+    direction:ltr;color:#ffffff;text-shadow:0 0 40px rgba(255,255,255,.35);transform:translateY(64px);opacity:0;
+    text-indent:.34em}
+  #ny27-stage .ny27-ar{margin-top:20px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
+    font-size:clamp(15px,4.2vw,23px);font-weight:700;color:#f4f7ff;transform:translateY(64px);opacity:0;
+    text-shadow:0 2px 26px rgba(0,0,0,.55)}
+  #ny27-stage .ny27-gline{width:min(52vw,300px);height:1px;margin-top:26px;opacity:0;transform:scaleX(.4);
+    background:linear-gradient(90deg,transparent,rgba(246,196,83,.75),transparent)}
+  #ny27-stage.ny27-flip .ny27-year{animation:ny27-rise 1.1s cubic-bezier(.16,.84,.24,1) .05s both}
+  #ny27-stage.ny27-flip .ny27-hny{animation:ny27-rise 1.1s cubic-bezier(.16,.84,.24,1) .24s both}
+  #ny27-stage.ny27-flip .ny27-ar{animation:ny27-rise 1.1s cubic-bezier(.16,.84,.24,1) .42s both}
+  #ny27-stage.ny27-flip .ny27-gline{animation:ny27-line 1.1s cubic-bezier(.16,.84,.24,1) .62s both}
+  @keyframes ny27-rise{from{transform:translateY(64px);opacity:0}to{transform:translateY(0);opacity:1}}
+  @keyframes ny27-line{from{opacity:0;transform:scaleX(.4)}to{opacity:1;transform:scaleX(1)}}
+
+  /* ================= الصواريخ ================= */
+  #ny27-fw{position:fixed;inset:0;width:100%;height:100%;z-index:99995;pointer-events:none;opacity:0;
+    transition:opacity .7s ease}
   #ny27-fw.ny27-on{opacity:1}
 
-  /* ---------- شاشة الاحتفال ---------- */
-  #ny27-greet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
-    pointer-events:none;opacity:0;visibility:hidden;
-    background:radial-gradient(95% 85% at 50% 42%, rgba(8,12,22,.92), rgba(3,5,10,.985) 100%);
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-    font-family:var(--font-head,'Cairo','Tajawal',system-ui,sans-serif);text-align:center;padding:20px}
-  #ny27-greet.ny27-show{opacity:1;visibility:visible;animation:ny27-greet-in .6s ease both}
-  #ny27-greet.ny27-fade{opacity:0;transition:opacity 1.4s ease}
-  @keyframes ny27-greet-in{from{opacity:0}to{opacity:1}}
-  #ny27-greet .ny27-greet-inner{transform:translateY(46vh);opacity:0}
-  #ny27-greet.ny27-show .ny27-greet-inner{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .05s both}
-  @keyframes ny27-rise{from{transform:translateY(46vh);opacity:0}to{transform:translateY(0);opacity:1}}
-  #ny27-greet .ny27-year{font-size:clamp(64px,20vw,150px);font-weight:900;line-height:.92;letter-spacing:-.03em;
-    background:linear-gradient(180deg,#ffffff 20%,#d9fbe7 62%,#7fe3a8 100%);-webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-    filter:drop-shadow(0 10px 40px rgba(16,185,129,.45));opacity:0}
-  #ny27-greet.ny27-show .ny27-year{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .10s both}
-  #ny27-greet .ny27-hny{margin-top:10px;font-size:clamp(19px,5.6vw,38px);font-weight:900;letter-spacing:.16em;
-    direction:ltr;color:#fff;text-shadow:0 0 30px rgba(90,120,255,.55);opacity:0}
-  #ny27-greet.ny27-show .ny27-hny{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .28s both}
-  #ny27-greet .ny27-ar{margin-top:16px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
-    font-size:clamp(14px,4.2vw,22px);font-weight:700;color:#dbe6ff;opacity:0}
-  #ny27-greet.ny27-show .ny27-ar{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .46s both}
+  /* ================= زر الصوت بعد القلبة ================= */
+  #ny27-sound{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99996;
+    display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(246,196,83,.5);background:rgba(10,14,24,.86);color:#ffe9b8;
+    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:14px;font-weight:800;line-height:1;
+    backdrop-filter:blur(12px);box-shadow:0 16px 40px -16px rgba(0,0,0,.9);
+    opacity:0;pointer-events:none;transition:opacity .5s ease,transform .15s ease,background .25s ease}
+  body.ny27-live #ny27-sound{opacity:1;pointer-events:auto}
+  #ny27-sound.ny27-hint{animation:ny27-pulse 2.1s ease-in-out infinite}
+  #ny27-sound:active{transform:translateX(-50%) scale(.97)}
+  #ny27-sound svg{width:18px;height:18px;flex:none}
+  #ny27-sound.ny27-playing{border-color:rgba(16,185,129,.55);color:#c6f7dd;animation:none}
 
-  /* ---------- زر الصوت ---------- */
-  #ny27-sound{position:fixed;left:14px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:9px;
-    padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);cursor:pointer;
-    background:rgba(12,18,32,.82);color:#eaf1ff;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
-    font-size:13.5px;font-weight:800;line-height:1;backdrop-filter:blur(10px);
-    box-shadow:0 12px 30px -12px rgba(0,0,0,.8);transition:transform .15s ease,background .2s ease;
-    -webkit-tap-highlight-color:transparent}
-  #ny27-sound:hover{background:rgba(20,28,46,.9)}
-  #ny27-sound:active{transform:scale(.97)}
-  #ny27-sound svg{width:17px;height:17px;flex:none}
-  #ny27-sound.ny27-playing{border-color:rgba(16,185,129,.6);box-shadow:0 0 0 1px rgba(16,185,129,.25),0 12px 30px -12px rgba(0,0,0,.8)}
-  #ny27-sound.ny27-hint{animation:ny27-hint 1.8s ease-in-out infinite}
-  @keyframes ny27-hint{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}50%{box-shadow:0 0 0 10px rgba(16,185,129,0)}}
-  @media (max-width:380px){#ny27-sound{font-size:12.5px;padding:10px 13px}}
-
+  @media (max-width:400px){
+    #ny27-pre{font-size:13px;padding:12px 17px}
+    #ny27-sound{font-size:13px;padding:12px 18px}
+  }
   @media (prefers-reduced-motion:reduce){
-    #ny27 .ny27-dot,#ny27 .ny27-done-title,#ny27.ny27-celebrate .ny27-ring,#ny27-sound.ny27-hint{animation:none}
-    #ny27 .ny27-num{transition:none}
-    #ny27-greet.ny27-show .ny27-greet-inner,#ny27-greet.ny27-show .ny27-year,
-    #ny27-greet.ny27-show .ny27-hny,#ny27-greet.ny27-show .ny27-ar{animation:ny27-greet-in .5s ease both}
-    #ny27-greet .ny27-greet-inner,#ny27-greet .ny27-year,#ny27-greet .ny27-hny,#ny27-greet .ny27-ar{transform:none}
+    #ny27-stage .ny27-unit b.ny27-tick,#ny27-pre,#ny27-sound.ny27-hint{animation:none}
+    #ny27-stage.ny27-flip .ny27-year,#ny27-stage.ny27-flip .ny27-hny,
+    #ny27-stage.ny27-flip .ny27-ar,#ny27-stage.ny27-flip .ny27-gline{animation:ny27-fade .6s ease both}
+    @keyframes ny27-fade{from{opacity:0}to{opacity:1}}
   }
 </style>
+
+<div id="ny27-bg" aria-hidden="true">
+  <video id="ny27-video" muted loop playsinline webkit-playsinline preload="auto"
+         poster="assets/ny2027/poster.jpg" src="assets/ny2027/bg-orig.mp4"></video>
+  <div class="ny27-scrim"></div>
+</div>
+
+<div id="ny27-stage" dir="rtl">
+  <div class="ny27-inner">
+    <div class="ny27-eyebrow"><span class="ny27-dot"></span>تاب جو · آخر لحظات ٢٠٢٦</div>
+    <div class="ny27-clock" role="timer" aria-live="off">
+      <div class="ny27-unit"><b id="ny27-d">00</b><i>يوم</i></div>
+      <span class="ny27-sep">:</span>
+      <div class="ny27-unit"><b id="ny27-h">00</b><i>ساعة</i></div>
+      <span class="ny27-sep">:</span>
+      <div class="ny27-unit"><b id="ny27-m">00</b><i>دقيقة</i></div>
+      <span class="ny27-sep">:</span>
+      <div class="ny27-unit"><b id="ny27-s">00</b><i>ثانية</i></div>
+    </div>
+    <div class="ny27-note">بالتوقيت المحلي لجهازك · منتصف الليل</div>
+
+    <button id="ny27-pre" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.6L13 18.5v-13L7.6 9.5H4z"/><path d="M16.4 8.6a4.6 4.6 0 0 1 0 6.8"/><path d="M19.2 6a8.4 8.4 0 0 1 0 12"/>
+      </svg>
+      <span>دوس هنا تسمع الأغنية</span>
+    </button>
+    <small class="ny27-hint">لمسة واحدة بس — المتصفح بيمنع الصوت من غير لمسة</small>
+
+    <div class="ny27-rule"></div>
+    <div class="ny27-brand">TAB.GO</div>
+  </div>
+
+  <div class="ny27-greet" id="ny27-greet" aria-live="polite">
+    <div class="ny27-year">2027</div>
+    <div class="ny27-hny">HAPPY NEW YEAR</div>
+    <div class="ny27-ar">كل سنة وأنت طيب 🤍</div>
+    <div class="ny27-gline"></div>
+  </div>
+</div>
+
+<canvas id="ny27-fw" aria-hidden="true"></canvas>
+
+<button id="ny27-sound" type="button" aria-pressed="false" aria-label="تشغيل الصوت">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5v5h3.6L13 18.5v-13L7.6 9.5H4z"/><path d="M16.4 8.6a4.6 4.6 0 0 1 0 6.8"/><path d="M19.2 6a8.4 8.4 0 0 1 0 12"/>
+  </svg>
+  <span>شغّل الصوت</span>
+</button>
+
+<script>
+(function(){
+  try{ if(!localStorage.getItem('tabgo.theme')) localStorage.setItem('tabgo.theme','dark'); }catch(e){}
+
+  var stage = document.getElementById('ny27-stage');
+  var bg    = document.getElementById('ny27-bg');
+  var vid   = document.getElementById('ny27-video');
+  var fw    = document.getElementById('ny27-fw');
+  var pre   = document.getElementById('ny27-pre');
+  var sbtn  = document.getElementById('ny27-sound');
+  if(!stage) return;
+
+  document.documentElement.classList.add('ny27-waiting');
+  var TARGET = window.NY27_TARGET || new Date(2027,0,1,0,0,0,0).getTime();
+  var SONG  = 'assets/ny2027/song.m4a';
+  var BURST = 'assets/ny2027/burst.m4a';
+
+  /* ---------------- الصوت ---------------- */
+  var song = new Audio(SONG);
+  song.preload = 'auto'; song.loop = true; song.volume = 1;
+
+  var bursts = [], bi = 0;
+  for(var k=0;k<4;k++){ var a = new Audio(BURST); a.preload='auto'; a.volume=0.62; bursts.push(a); }
+
+  var unlocked = false;
+  window.__ny27 = { song: song, bursts: bursts, vid: vid, state: function(){ return { unlocked: unlocked, songPaused: song.paused, songTime: +song.currentTime.toFixed(2), songVol: song.volume, vPaused: vid.paused, vTime: +vid.currentTime.toFixed(2), vReady: vid.readyState }; } };
+  function setPreReady(){
+    if(!pre) return;
+    pre.classList.add('ny27-ready');
+    var s = pre.querySelector('span'); if(s) s.textContent = 'تمام — الصوت جاهز';
+  }
+  function unlock(){
+    if(unlocked) return; unlocked = true;
+    try{
+      song.volume = 0;
+      var p = song.play();
+      if(p && p.then){ p.then(function(){
+        setTimeout(function(){ try{ song.pause(); song.currentTime = 0; song.volume = 1; }catch(e){} }, 140);
+      }).catch(function(){ unlocked = false; }); }
+    }catch(e){ unlocked = false; }
+    /* سخّن أصوات الفرقعة كمان */
+    for(var i=0;i<bursts.length;i++){
+      (function(b){ try{ b.volume = 0; var q = b.play();
+        if(q && q.then){ q.then(function(){ setTimeout(function(){ try{ b.pause(); b.currentTime=0; b.volume=0.62; }catch(e){} }, 80); }).catch(function(){ try{ b.volume=0.62; }catch(e){} }); }
+        else { try{ b.pause(); b.currentTime=0; b.volume=0.62; }catch(e){} }
+      }catch(e){} })(bursts[i]);
+    }
+    setPreReady();
+  }
+
+  function playSong(){
+    try{
+      if(vid && isFinite(vid.currentTime) && vid.currentTime > 0.2){ song.currentTime = vid.currentTime % 128.8; }
+      song.volume = 1;
+      var p = song.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+  function paintBtn(on){
+    if(!sbtn) return;
+    sbtn.classList.toggle('ny27-playing', !!on);
+    sbtn.classList.toggle('ny27-hint', !on);
+    sbtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var sp = sbtn.querySelector('span'); if(sp) sp.textContent = on ? 'الصوت شغال' : 'دوس تسمع الأغنية';
+  }
+
+  function boomSound(){
+    if(!unlocked) return;
+    var b = bursts[bi = (bi+1) % bursts.length];
+    try{ b.currentTime = 0; b.playbackRate = 0.94 + Math.random()*0.14; b.volume = 0.5 + Math.random()*0.22; var p=b.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
+  }
+
+  /* أول لمسة في أي حاجة = فتح الصوت */
+  var gesture = false;
+  function anyGesture(){ if(gesture) return; gesture = true; unlock(); if(document.body.classList.contains('ny27-live')) playSong(); }
+  document.addEventListener('pointerdown', function(e){ if(pre && pre.contains(e.target)) return; if(sbtn && sbtn.contains(e.target)) return; anyGesture(); }, {passive:true});
+  document.addEventListener('touchstart', function(e){ if(pre && pre.contains(e.target)) return; if(sbtn && sbtn.contains(e.target)) return; anyGesture(); }, {passive:true});
+  document.addEventListener('keydown', anyGesture);
+
+  if(pre){ pre.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); unlock(); }); }
+  if(sbtn){ sbtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation();
+    unlock(); gesture = true; playSong(); paintBtn(true); }); }
+
+  /* ---------------- الفيديو ---------------- */
+  var videoStarted = false;
+  function startVideo(){
+    if(videoStarted || !vid) return; videoStarted = true;
+    vid.muted = true;                       /* صامت عشان المتصفح يسمح بالتشغيل فورًا */
+    try{ vid.load(); }catch(e){}
+    var p = null; try{ p = vid.play(); }catch(e){}
+    if(p && p.catch){ p.catch(function(){
+      var q = null; try{ q = vid.play(); }catch(e){}
+      if(q && q.catch) q.catch(function(){ bg.classList.add('ny27-novideo'); });
+    }); }
+    vid.addEventListener('playing', function(){ bg.classList.remove('ny27-novideo'); });
+    vid.addEventListener('error',   function(){ bg.classList.add('ny27-novideo'); });
+    setTimeout(function(){ if(vid.paused && !bg.classList.contains('ny27-novideo')){ try{ vid.play(); }catch(e){} } }, 400);
+  }
+
+  /* ---------------- العد ---------------- */
+  var el = {d:document.getElementById('ny27-d'),h:document.getElementById('ny27-h'),
+            m:document.getElementById('ny27-m'),s:document.getElementById('ny27-s')};
+  var done = false, lastSec = -1;
+  function p2(n){ return n<10 ? '0'+n : ''+n; }
+  function tick(){
+    var left = TARGET - Date.now();
+    if(left <= 0){ celebrate(); return; }
+    var t = Math.floor(left/1000);
+    el.d.textContent = p2(Math.floor(t/86400));
+    el.h.textContent = p2(Math.floor((t%86400)/3600));
+    el.m.textContent = p2(Math.floor((t%3600)/60));
+    el.s.textContent = p2(t%60);
+    if(t%60 !== lastSec){ lastSec = t%60; el.s.classList.remove('ny27-tick'); void el.s.offsetWidth; el.s.classList.add('ny27-tick'); }
+  }
+
+  /* ---------------- القلبة ---------------- */
+  function celebrate(){
+    if(done) return; done = true;
+    document.body.classList.add('ny27-live');
+    document.documentElement.classList.remove('ny27-waiting');
+    startVideo();
+    if(unlocked){ playSong(); paintBtn(true); } else { paintBtn(false); }
+    stage.classList.add('ny27-flip');
+    if(fw) fw.classList.add('ny27-on');
+    startFireworks();
+    setTimeout(function(){ document.body.classList.add('ny27-site'); stage.classList.add('ny27-reveal'); }, 8800);
+    setTimeout(function(){ stage.style.display = 'none'; }, 10600);
+  }
+  if(window.NY27_ONCE){ celebrate(); return; }
+
+  /* ---------------- الصواريخ ---------------- */
+  var fctx = fw && fw.getContext ? fw.getContext('2d') : null;
+  var FW=0, FH=0, parts=[], raf=null, on=false, lastLaunch=0, launched=0, fwStart=Date.now(), fwFaded=false;
+  var PALETTE = ['#ffd166','#ff6b8a','#4ef0b6','#6fd3ff','#ffffff','#c9a4ff','#ffb066','#ff4d6d'];
+  function fsize(){
+    if(!fw) return;
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    FW = Math.max(1, window.innerWidth); FH = Math.max(1, window.innerHeight);
+    fw.width = Math.round(FW*dpr); fw.height = Math.round(FH*dpr);
+    fctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function launch(){
+    var x = FW*(0.30 + Math.random()*0.40);
+    var topY = FH*(0.20 + Math.random()*0.26);
+    parts.push({type:'r', x:x, y:FH+8, ty:topY,
+      vx:(Math.random()-.5)*0.45, vy:-(FH*0.0175 + Math.random()*FH*0.0045),
+      life:80, max:80, color:PALETTE[(Math.random()*PALETTE.length)|0], w:2.6});
+  }
+  function explode(x,y,color){
+    var ring = Math.random() < 0.3;
+    var n = ring ? 96 : 150 + ((Math.random()*70)|0);
+    var sp = ring ? 3.4 : 3.1 + Math.random()*3.4;
+    for(var i=0;i<n;i++){
+      var a = (i/n)*Math.PI*2 + Math.random()*0.05;
+      var v = ring ? sp*(0.94+Math.random()*0.12) : sp*(0.45+Math.random()*0.85);
+      parts.push({type:'s', x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v,
+        life:78+Math.random()*70, max:148,
+        color: Math.random()<0.16 ? '#ffffff' : color,
+        w:1.8+Math.random()*1.5, flash:(i<12)});
+    }
+    boomSound();
+  }
+  function fdraw(){
+    if(!fctx) return;
+    fctx.clearRect(0,0,FW,FH);
+    for(var i=parts.length-1;i>=0;i--){
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.type==='s'){ p.vy += 0.062; p.vx *= 0.985; p.vy *= 0.985; }
+      if(p.type==='sm'){ p.vx *= 0.97; p.vy *= 0.97; }
+      p.life--;
+      var k = Math.max(0, p.life/p.max);
+      if(p.type==='r'){
+        var g = fctx.createLinearGradient(p.x,p.y,p.x - p.vx*3.2,p.y - p.vy*3.2);
+        g.addColorStop(0,'rgba(255,250,236,'+(0.95*k).toFixed(3)+')');
+        g.addColorStop(1,'rgba(255,196,110,0)');
+        fctx.strokeStyle = g; fctx.lineWidth = 1.7;
+        fctx.shadowColor = 'rgba(255,214,150,.85)'; fctx.shadowBlur = 7;
+        fctx.beginPath(); fctx.moveTo(p.x,p.y); fctx.lineTo(p.x - p.vx*3.2, p.y - p.vy*3.2); fctx.stroke();
+        fctx.shadowBlur = 0;
+        fctx.fillStyle = 'rgba(255,255,242,'+(0.92*k).toFixed(3)+')';
+        fctx.beginPath(); fctx.arc(p.x,p.y,1.7,0,Math.PI*2); fctx.fill();
+        if(p.life<=0 || p.y<=p.ty){ explode(p.x, Math.max(p.y, FH*0.12), p.color); parts.splice(i,1); continue; }
+      } else if(p.type==='sm'){
+        fctx.globalAlpha = 0.055*k;
+        fctx.fillStyle = '#c9d4ee';
+        fctx.beginPath(); fctx.arc(p.x,p.y,p.r*(1.5-k*0.5),0,Math.PI*2); fctx.fill();
+        fctx.globalAlpha = 1;
+        if(p.life<=0) parts.splice(i,1);
+      } else {
+        fctx.globalAlpha = Math.max(0,k);
+        fctx.strokeStyle = p.color;
+        fctx.lineWidth = p.w;
+        fctx.shadowColor = p.color; fctx.shadowBlur = 12;
+        fctx.beginPath(); fctx.moveTo(p.x,p.y); fctx.lineTo(p.x - p.vx*2, p.y - p.vy*2); fctx.stroke();
+        if(p.flash && k>0.9){ fctx.globalAlpha = 1; fctx.fillStyle = '#fff';
+          fctx.beginPath(); fctx.arc(p.x,p.y,2.8,0,Math.PI*2); fctx.fill(); }
+        fctx.globalAlpha = 1;
+        fctx.shadowBlur = 0;
+        if(p.life<=0) parts.splice(i,1);
+      }
+    }
+    var now = Date.now();
+    var gap = launched < 22 ? 500 : 1500;
+    if(now - lastLaunch > gap && parts.length < 2200 && (now - fwStart) < 22000){ lastLaunch = now; launched++; launch(); }
+    if((now - fwStart) > 26000 && !fwFaded){ fwFaded = true; if(fw) fw.classList.remove('ny27-on'); }
+    raf = requestAnimationFrame(fdraw);
+  }
+  function startFireworks(){
+    if(!fctx || on) return;
+    on = true; fsize(); lastLaunch = 0; fwStart = Date.now(); fwFaded = false;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+      explode(FW*0.42, FH*0.34, '#ffd166'); explode(FW*0.62, FH*0.28, '#4ef0b6'); fdraw();
+      if(raf){ cancelAnimationFrame(raf); raf = null; }
+      return;
+    }
+    fdraw();
+  }
+  window.addEventListener('resize', function(){ clearTimeout(window.__ny27rz);
+    window.__ny27rz = setTimeout(function(){ if(on) fsize(); }, 180); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
+
+  tick();
+  setInterval(tick, 250);
+  if(Date.now() >= TARGET) celebrate();
+})();
+</script>
 
 
 <header class="tg-top">
@@ -184,27 +457,6 @@
 </header>
 <main>
   <div class="tg-wrap">
-<section id="ny27" dir="rtl" aria-label="عد تنازلي لسنة 2027">
-  <canvas id="ny27-canvas" aria-hidden="true"></canvas>
-  <div class="ny27-ring" aria-hidden="true"></div>
-  <div class="ny27-inner">
-    <div class="ny27-eyebrow"><span class="ny27-dot"></span><span data-ar="تاب جو · ليلة رأس السنة" data-en="TAB.GO · New Year's Eve">تاب جو · ليلة رأس السنة</span></div>
-    <h2 class="ny27-title" data-ar="باقي على 2027" data-en="Counting down to 2027">باقي على 2027</h2>
-    <div class="ny27-grid" role="timer" aria-live="off">
-      <div class="ny27-cell"><div class="ny27-num" id="ny27-d">00</div><div class="ny27-lab" data-ar="يوم" data-en="Days">يوم</div></div>
-      <div class="ny27-cell"><div class="ny27-num" id="ny27-h">00</div><div class="ny27-lab" data-ar="ساعة" data-en="Hours">ساعة</div></div>
-      <div class="ny27-cell"><div class="ny27-num" id="ny27-m">00</div><div class="ny27-lab" data-ar="دقيقة" data-en="Minutes">دقيقة</div></div>
-      <div class="ny27-cell"><div class="ny27-num" id="ny27-s">00</div><div class="ny27-lab" data-ar="ثانية" data-en="Seconds">ثانية</div></div>
-    </div>
-    <div class="ny27-done" id="ny27-done" aria-live="polite">
-      <div class="ny27-done-title">2027 HAPPY NEW YEAR</div>
-      <div class="ny27-done-sub">كل سنة وأنت طيب 🤍</div>
-    </div>
-    <div class="ny27-note" data-ar="بالتوقيت المحلي لجهازك · منتصف الليل" data-en="Your device's local time · midnight">بالتوقيت المحلي لجهازك · منتصف الليل</div>
-    <span class="ny27-brand">TAB.GO</span>
-  </div>
-</section>
-
     <section class="tg-hero">
       <div class="tg-hero-card">
         <div class="tg-hero-copy">
@@ -354,237 +606,5 @@
   }
 })();
 </script>
-
-<canvas id="ny27-fw" aria-hidden="true"></canvas>
-<div id="ny27-greet" aria-live="polite">
-  <div class="ny27-greet-inner">
-    <div class="ny27-year">2027</div>
-    <div class="ny27-hny">HAPPY NEW YEAR</div>
-    <div class="ny27-ar">كل سنة وأنت طيب 🤍</div>
-  </div>
-</div>
-<button id="ny27-sound" type="button" aria-pressed="false" aria-label="تشغيل الصوت">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ny27-wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="ny27-x" d="M17 9.5l4 5M21 9.5l-4 5" style="display:none"/></svg>
-  <span>شغّل الصوت</span>
-</button>
-<script>
-(function(){
-  /* ليلة رأس السنة: نبدأ بالوضع الليلي (لو الزائر مختارش وضع قبل كده) عشان الفيديو يبان */
-  try { if(!localStorage.getItem('tabgo.theme')) localStorage.setItem('tabgo.theme','dark'); } catch(e){}
-  var root   = document.getElementById('ny27');
-  var bg     = document.getElementById('ny27-bg');
-  var vid    = document.getElementById('ny27-video');
-  var btn    = document.getElementById('ny27-sound');
-  var greet  = document.getElementById('ny27-greet');
-  var fw     = document.getElementById('ny27-fw');
-  if(!root) return;
-
-  /* ---------- الهدف: منتصف ليل 2027 بتوقيت جهاز الزائر ---------- */
-  var TARGET = window.NY27_TARGET || new Date(2027,0,1,0,0,0,0).getTime();
-
-  /* ---------- خلفية الفيديو ---------- */
-  var mobile = (window.matchMedia && window.matchMedia('(max-width:760px)').matches)
-            || (navigator.connection && navigator.connection.saveData);
-  var VSRC = mobile ? 'assets/ny2027/bg-480.mp4' : 'assets/ny2027/bg-854.mp4';
-  if(vid){
-    vid.src = VSRC;
-    vid.addEventListener('error', function(){ bg.classList.add('ny27-novideo'); });
-    try { var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
-  }
-
-  /* ---------- الصوت (أغنية الفيديو نفسها) ---------- */
-  var userMuted = false;
-  function paintBtn(on){
-    if(!btn) return;
-    btn.classList.toggle('ny27-playing', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'إيقاف الصوت' : 'تشغيل الصوت');
-    btn.querySelector('span').textContent = on ? 'إيقاف الصوت' : 'شغّل الصوت';
-    var w = btn.querySelector('.ny27-wave'), x = btn.querySelector('.ny27-x');
-    if(w) w.style.display = on ? '' : 'none';
-    if(x) x.style.display = on ? 'none' : '';
-    if(on) btn.classList.remove('ny27-hint');
-  }
-  function unlock(){
-    if(!vid) return;
-    vid.muted = false;
-    var p = null;
-    try { p = vid.play(); } catch(e){}
-    if(p && p.then){
-      p.then(function(){ paintBtn(true); }).catch(function(){
-        /* المتصفح رفض التشغيل بصوت: نرجّع الفيديو يشتغل صامت وننبه على الزرار */
-        try { vid.muted = true; var q = vid.play(); if(q && q.catch) q.catch(function(){}); } catch(e){}
-        paintBtn(false);
-        if(btn) btn.classList.add('ny27-hint');
-      });
-    }
-    else paintBtn(true);
-  }
-  function mute(){ if(!vid) return; vid.muted = true; paintBtn(false); }
-  paintBtn(false);
-
-  var gestureDone = false;
-  document.addEventListener('pointerdown', function(e){
-    if(gestureDone) return;
-    if(btn && btn.contains(e.target)) return;
-    gestureDone = true;
-    if(!userMuted) unlock();
-  }, {passive:true});
-  document.addEventListener('keydown', function(){ if(!gestureDone){ gestureDone = true; if(!userMuted) unlock(); } });
-
-  if(btn){
-    btn.addEventListener('click', function(){
-      gestureDone = true;
-      if(vid && vid.muted){ userMuted = false; unlock(); }
-      else { userMuted = true; mute(); }
-    });
-  }
-
-  /* ---------- العد ---------- */
-  var el = {d:document.getElementById('ny27-d'),h:document.getElementById('ny27-h'),m:document.getElementById('ny27-m'),s:document.getElementById('ny27-s')};
-  var done = false, lastSec = -1;
-  function p2(n){ return n < 10 ? '0'+n : ''+n; }
-  function tick(){
-    var left = TARGET - Date.now();
-    if(left <= 0){ celebrate(); return; }
-    var total = Math.floor(left/1000);
-    var d = Math.floor(total/86400), h = Math.floor((total%86400)/3600),
-        m = Math.floor((total%3600)/60), s = total%60;
-    el.d.textContent = d < 10 ? '0'+d : ''+d;
-    el.h.textContent = p2(h); el.m.textContent = p2(m); el.s.textContent = p2(s);
-    if(s !== lastSec){
-      lastSec = s;
-      el.s.classList.add('ny27-tick');
-      setTimeout(function(){ el.s.classList.remove('ny27-tick'); }, 190);
-    }
-  }
-
-  /* ---------- الاحتفال ---------- */
-  function celebrate(){
-    if(done) return; done = true;
-    root.classList.add('ny27-celebrate');
-    if(greet) greet.classList.add('ny27-show');
-    if(fw) fw.classList.add('ny27-on');
-    startFireworks();
-    if(!userMuted) unlock();
-    setTimeout(function(){ if(greet) greet.classList.add('ny27-fade'); }, 26000);
-    setTimeout(function(){ if(greet) greet.style.display = 'none'; }, 28000);
-  }
-
-  /* ---------- جزيئات الكارت ---------- */
-  var cv = document.getElementById('ny27-canvas');
-  var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W=0,H=0,dots=[],raf=null;
-  function size(){
-    if(!cv) return;
-    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1, 2);
-    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  function seed(){
-    dots = [];
-    var n = W < 520 ? 24 : 40;
-    for(var i=0;i<n;i++){
-      dots.push({x:Math.random()*W, y:Math.random()*H, r:.6+Math.random()*1.6,
-        vy:-(.10+Math.random()*.28), vx:(Math.random()-.5)*.12,
-        a:.22+Math.random()*.45, ph:Math.random()*Math.PI*2, gold:Math.random()<.3});
-    }
-  }
-  function drawDots(){
-    if(!ctx) return;
-    ctx.clearRect(0,0,W,H);
-    var t = Date.now()/1000;
-    for(var i=0;i<dots.length;i++){
-      var p = dots[i];
-      p.x += p.vx; p.y += p.vy;
-      if(p.y < -6){ p.y = H+6; p.x = Math.random()*W; }
-      if(p.x < -6) p.x = W+6; if(p.x > W+6) p.x = -6;
-      var tw = p.a * (0.62 + 0.38*Math.sin(t*1.4 + p.ph));
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fillStyle = p.gold ? 'rgba(245,198,107,'+tw.toFixed(3)+')' : 'rgba(80,220,160,'+tw.toFixed(3)+')';
-      ctx.fill();
-    }
-    raf = requestAnimationFrame(drawDots);
-  }
-  if(ctx){ size(); seed(); drawDots(); if(reduce && raf){ cancelAnimationFrame(raf); raf = null; } }
-
-  /* ---------- الصواريخ ---------- */
-  var fctx = fw && fw.getContext ? fw.getContext('2d') : null;
-  var FW=0, FH=0, parts=[], fwRaf=null, fwOn=false, lastLaunch=0, launched=0;
-  var PALETTE = ['#ffd166','#ef476f','#06d6a0','#4cc9f0','#ffffff','#c77dff'];
-  function fsize(){
-    if(!fw) return;
-    var dpr = Math.min(window.devicePixelRatio||1, 2);
-    FW = Math.max(1, window.innerWidth); FH = Math.max(1, window.innerHeight);
-    fw.width = Math.round(FW*dpr); fw.height = Math.round(FH*dpr);
-    fctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  function launch(){
-    var x = FW*(0.14 + Math.random()*0.72);
-    parts.push({type:'r', x:x, y:FH+8, vx:(Math.random()-.5)*0.6, vy:-(FH*0.0135 + Math.random()*FH*0.004),
-      life:52+Math.random()*22, max:74, color:PALETTE[(Math.random()*PALETTE.length)|0], w:2.2});
-  }
-  function explode(x,y,color){
-    var n = 62 + ((Math.random()*30)|0), sp = 2.1 + Math.random()*2.4;
-    for(var i=0;i<n;i++){
-      var a = (i/n)*Math.PI*2 + Math.random()*0.08, v = sp*(0.55+Math.random()*0.75);
-      parts.push({type:'s', x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v,
-        life:62+Math.random()*46, max:108, color: Math.random()<0.22 ? '#ffffff' : color, w:1.9});
-    }
-  }
-  function fdraw(){
-    if(!fctx) return;
-    fctx.clearRect(0,0,FW,FH);
-    for(var i=parts.length-1;i>=0;i--){
-      var p = parts[i];
-      p.x += p.vx; p.y += p.vy;
-      if(p.type === 's'){ p.vy += 0.052; p.vx *= 0.987; p.vy *= 0.987; }
-      p.life--;
-      var k = Math.max(0, p.life/p.max);
-      if(p.type === 'r'){
-        fctx.strokeStyle = 'rgba(255,255,255,'+(0.55*k).toFixed(3)+')';
-        fctx.lineWidth = p.w;
-        fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(p.x - p.vx*2.4, p.y - p.vy*2.4); fctx.stroke();
-        if(p.life <= 0){ explode(p.x, p.y, p.color); parts.splice(i,1); continue; }
-      } else {
-        fctx.strokeStyle = p.color;
-        fctx.globalAlpha = Math.max(0, k);
-        fctx.lineWidth = p.w;
-        fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(p.x - p.vx*1.8, p.y - p.vy*1.8); fctx.stroke();
-        fctx.globalAlpha = 1;
-        if(p.life <= 0) parts.splice(i,1);
-      }
-    }
-    var now = Date.now();
-    var gap = launched < 26 ? 720 : 2100;
-    if(now - lastLaunch > gap && parts.length < 900){ lastLaunch = now; launched++; launch(); }
-    fwRaf = requestAnimationFrame(fdraw);
-  }
-  function startFireworks(){
-    if(!fctx || fwOn) return;
-    fwOn = true; fsize(); lastLaunch = 0;
-    if(reduce){ /* حركة مخففة: دفعة واحدة ثابتة */
-      explode(FW*0.35, FH*0.42, '#ffd166'); explode(FW*0.66, FH*0.36, '#06d6a0');
-      fdraw(); if(fwRaf){ cancelAnimationFrame(fwRaf); fwRaf = null; }
-      return;
-    }
-    fdraw();
-  }
-  window.addEventListener('resize', function(){
-    var rz; clearTimeout(rz);
-    rz = setTimeout(function(){ if(ctx){ size(); seed(); } if(fwOn) fsize(); }, 180);
-  });
-  document.addEventListener('visibilitychange', function(){
-    if(!document.hidden) tick();
-  });
-
-  tick();
-  setInterval(tick, 250);
-  if(Date.now() >= TARGET) celebrate();
-})();
-</script>
-
 </body>
 </html>
