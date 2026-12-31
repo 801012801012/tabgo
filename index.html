@@ -27,43 +27,37 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261229g">
 </head>
 <body>
-<header class="tg-top">
-  <div class="tg-wrap tg-bar">
-    <a class="tg-logo" href="index.html"><img src="assets/logo-mark.png" alt="TAB.GO" width="36" height="36"><span>TAB.GO</span></a>
-    <nav class="tg-nav" aria-label="TAB.GO">
-      <a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-      <a href="download.html"><span data-ar="التطبيقات" data-en="Apps">التطبيقات</span></a>
-      <a href="features.html"><span data-ar="الأدوات" data-en="Tools">الأدوات</span></a>
-      <a href="whats-new.html"><span data-ar="الأكاديمية" data-en="Academy">الأكاديمية</span></a>
-      <a href="privacy.html"><span data-ar="المزيد" data-en="More">المزيد</span></a>
-    </nav>
-    <div class="tg-search" role="search">
-      <svg class="ic" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5 17 17"/></svg>
-      <input type="search" id="tg-q" autocomplete="off" data-ar-placeholder="ابحث في الموقع" data-en-placeholder="Search the site" placeholder="ابحث في الموقع" aria-label="ابحث في الموقع">
-      <div class="tg-search-res" id="tg-res"></div>
-    </div>
-    <div class="tg-tools">
-      <button class="ink theme-ink" type="button" role="switch" aria-checked="false" data-theme-toggle data-ar-aria="الوضع الليلي" data-en-aria="Dark mode" aria-label="الوضع الليلي"><span class="ink-fill" aria-hidden="true"></span><span class="ink-splash" aria-hidden="true"><i></i><i></i><i></i></span><span class="ink-knob" aria-hidden="true"></span></button>
-      <button class="icon-btn lang-btn" type="button" data-lang-toggle data-ar-aria="تغيير اللغة" data-en-aria="Change language" aria-label="تغيير اللغة">EN</button>
-      <a class="tg-account" href="download.html" data-ar-aria="حسابك" data-en-aria="Your account" aria-label="حسابك">
-        <svg class="ic" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.7-3 3-4.6 6-4.6s5.3 1.6 6 4.6"/></svg>
-        <svg class="ic" viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg>
-      </a>
-    </div>
-  </div>
-</header>
-<main>
-  <div class="tg-wrap">
+<div id="ny27-bg" aria-hidden="true">
+  <video id="ny27-video" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="assets/ny2027/poster.jpg"></video>
+  <div class="ny27-scrim"></div>
+</div>
 <style id="ny27-style">
+  /* الخلفية لازم تبان تحت المحتوى: لون الصفحة على html بس */
+  html{background-color:var(--bg,#05070d)}
+  body{background:transparent !important}
+  /* ---------- خلفية الفيديو ---------- */
+  #ny27-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#05070d url("assets/ny2027/poster.jpg") center/cover no-repeat}
+  #ny27-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  #ny27-bg .ny27-scrim{position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(6,10,20,.46) 0%, rgba(6,10,20,.26) 38%, rgba(6,10,20,.58) 100%),
+      radial-gradient(130% 100% at 50% 0%, rgba(6,10,20,0) 30%, rgba(6,10,20,.42) 100%)}
+  html[data-theme="light"] #ny27-bg .ny27-scrim{background:
+      linear-gradient(180deg, rgba(246,248,253,.88) 0%, rgba(246,248,253,.84) 45%, rgba(246,248,253,.92) 100%)}
+  html[data-theme="light"] #ny27-bg{background-color:#eef1f8}
+  #ny27-bg.ny27-novideo #ny27-video{display:none}
+
+  /* ---------- كارت العد ---------- */
   #ny27{position:relative;isolation:isolate;overflow:hidden;margin:18px 0 0;padding:24px 18px 26px;
     border-radius:26px;border:1px solid rgba(255,255,255,.10);
     background:
       radial-gradient(760px 300px at 84% -30%, rgba(90,120,255,.30), transparent 62%),
       radial-gradient(620px 260px at 8% 130%, rgba(16,185,129,.22), transparent 66%),
       radial-gradient(420px 220px at 50% -10%, rgba(245,198,107,.10), transparent 70%),
-      linear-gradient(160deg,#151a2b 0%,#101422 46%,#0b0d14 100%);
+      linear-gradient(160deg,rgba(21,26,43,.92) 0%,rgba(16,20,34,.94) 46%,rgba(11,13,20,.96) 100%);
     color:#fff;font-family:var(--font-head,'Cairo','Tajawal',system-ui,sans-serif);
-    -webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+    backdrop-filter:blur(6px)}
   #ny27 *{box-sizing:border-box}
   #ny27 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9}
   #ny27 .ny27-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;text-align:center}
@@ -93,8 +87,8 @@
   #ny27 .ny27-done{display:none;padding:6px 0 2px;min-height:186px;flex-direction:column;justify-content:center;align-items:center}
   #ny27.ny27-celebrate .ny27-done{display:flex;animation:ny27-in .9s cubic-bezier(.2,.9,.2,1) both}
   #ny27.ny27-celebrate .ny27-grid,#ny27.ny27-celebrate h2.ny27-title,#ny27.ny27-celebrate .ny27-note{display:none}
-  @keyframes ny27-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-  #ny27 .ny27-done-title{font-size:clamp(22px,6.6vw,38px);font-weight:900;letter-spacing:-.02em;
+  @keyframes ny27-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  #ny27 .ny27-done-title{font-size:clamp(20px,6.2vw,36px);font-weight:900;letter-spacing:-.02em;direction:ltr;
     background:linear-gradient(180deg,#ffffff,#e9fff4 58%,#8ee0ab);-webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;animation:ny27-glow 3.4s ease-in-out infinite}
   @keyframes ny27-glow{0%,100%{filter:drop-shadow(0 0 10px rgba(16,185,129,.25))}50%{filter:drop-shadow(0 0 24px rgba(16,185,129,.5))}}
@@ -104,16 +98,92 @@
   #ny27.ny27-celebrate .ny27-ring{animation:ny27-ring 3.6s ease-out infinite}
   @keyframes ny27-ring{0%{transform:scale(.4);opacity:.55}100%{transform:scale(2.2);opacity:0}}
   @media (min-width:640px){
-    #ny27{padding:32px 26px 32px;border-radius:26px}
+    #ny27{padding:32px 26px 32px}
     #ny27 .ny27-grid{gap:14px;margin-top:20px}
     #ny27 .ny27-cell{border-radius:20px;padding:18px 8px 14px}
     #ny27 h2.ny27-title{margin-top:16px}
   }
+
+  /* ---------- الصواريخ ---------- */
+  #ny27-fw{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none;opacity:0;transition:opacity .8s ease}
+  #ny27-fw.ny27-on{opacity:1}
+
+  /* ---------- شاشة الاحتفال ---------- */
+  #ny27-greet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;opacity:0;visibility:hidden;
+    background:radial-gradient(95% 85% at 50% 42%, rgba(6,10,20,.62), rgba(6,10,20,.93) 100%);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    font-family:var(--font-head,'Cairo','Tajawal',system-ui,sans-serif);text-align:center;padding:20px}
+  #ny27-greet.ny27-show{opacity:1;visibility:visible;animation:ny27-greet-in .6s ease both}
+  #ny27-greet.ny27-fade{opacity:0;transition:opacity 1.4s ease}
+  @keyframes ny27-greet-in{from{opacity:0}to{opacity:1}}
+  #ny27-greet .ny27-greet-inner{transform:translateY(46vh);opacity:0}
+  #ny27-greet.ny27-show .ny27-greet-inner{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .05s both}
+  @keyframes ny27-rise{from{transform:translateY(46vh);opacity:0}to{transform:translateY(0);opacity:1}}
+  #ny27-greet .ny27-year{font-size:clamp(64px,20vw,150px);font-weight:900;line-height:.92;letter-spacing:-.03em;
+    background:linear-gradient(180deg,#ffffff 20%,#d9fbe7 62%,#7fe3a8 100%);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 10px 40px rgba(16,185,129,.45));opacity:0}
+  #ny27-greet.ny27-show .ny27-year{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .10s both}
+  #ny27-greet .ny27-hny{margin-top:10px;font-size:clamp(19px,5.6vw,38px);font-weight:900;letter-spacing:.16em;
+    direction:ltr;color:#fff;text-shadow:0 0 30px rgba(90,120,255,.55);opacity:0}
+  #ny27-greet.ny27-show .ny27-hny{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .28s both}
+  #ny27-greet .ny27-ar{margin-top:16px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
+    font-size:clamp(14px,4.2vw,22px);font-weight:700;color:#dbe6ff;opacity:0}
+  #ny27-greet.ny27-show .ny27-ar{animation:ny27-rise 1.15s cubic-bezier(.16,.84,.24,1) .46s both}
+
+  /* ---------- زر الصوت ---------- */
+  #ny27-sound{position:fixed;left:14px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:9px;
+    padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);cursor:pointer;
+    background:rgba(12,18,32,.82);color:#eaf1ff;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
+    font-size:13.5px;font-weight:800;line-height:1;backdrop-filter:blur(10px);
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.8);transition:transform .15s ease,background .2s ease;
+    -webkit-tap-highlight-color:transparent}
+  #ny27-sound:hover{background:rgba(20,28,46,.9)}
+  #ny27-sound:active{transform:scale(.97)}
+  #ny27-sound svg{width:17px;height:17px;flex:none}
+  #ny27-sound.ny27-playing{border-color:rgba(16,185,129,.6);box-shadow:0 0 0 1px rgba(16,185,129,.25),0 12px 30px -12px rgba(0,0,0,.8)}
+  #ny27-sound.ny27-hint{animation:ny27-hint 1.8s ease-in-out infinite}
+  @keyframes ny27-hint{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}50%{box-shadow:0 0 0 10px rgba(16,185,129,0)}}
+  @media (max-width:380px){#ny27-sound{font-size:12.5px;padding:10px 13px}}
+
   @media (prefers-reduced-motion:reduce){
-    #ny27 .ny27-dot,#ny27 .ny27-done-title,#ny27.ny27-celebrate .ny27-ring{animation:none}
+    #ny27 .ny27-dot,#ny27 .ny27-done-title,#ny27.ny27-celebrate .ny27-ring,#ny27-sound.ny27-hint{animation:none}
     #ny27 .ny27-num{transition:none}
+    #ny27-greet.ny27-show .ny27-greet-inner,#ny27-greet.ny27-show .ny27-year,
+    #ny27-greet.ny27-show .ny27-hny,#ny27-greet.ny27-show .ny27-ar{animation:ny27-greet-in .5s ease both}
+    #ny27-greet .ny27-greet-inner,#ny27-greet .ny27-year,#ny27-greet .ny27-hny,#ny27-greet .ny27-ar{transform:none}
   }
 </style>
+
+
+<header class="tg-top">
+  <div class="tg-wrap tg-bar">
+    <a class="tg-logo" href="index.html"><img src="assets/logo-mark.png" alt="TAB.GO" width="36" height="36"><span>TAB.GO</span></a>
+    <nav class="tg-nav" aria-label="TAB.GO">
+      <a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+      <a href="download.html"><span data-ar="التطبيقات" data-en="Apps">التطبيقات</span></a>
+      <a href="features.html"><span data-ar="الأدوات" data-en="Tools">الأدوات</span></a>
+      <a href="whats-new.html"><span data-ar="الأكاديمية" data-en="Academy">الأكاديمية</span></a>
+      <a href="privacy.html"><span data-ar="المزيد" data-en="More">المزيد</span></a>
+    </nav>
+    <div class="tg-search" role="search">
+      <svg class="ic" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5 17 17"/></svg>
+      <input type="search" id="tg-q" autocomplete="off" data-ar-placeholder="ابحث في الموقع" data-en-placeholder="Search the site" placeholder="ابحث في الموقع" aria-label="ابحث في الموقع">
+      <div class="tg-search-res" id="tg-res"></div>
+    </div>
+    <div class="tg-tools">
+      <button class="ink theme-ink" type="button" role="switch" aria-checked="false" data-theme-toggle data-ar-aria="الوضع الليلي" data-en-aria="Dark mode" aria-label="الوضع الليلي"><span class="ink-fill" aria-hidden="true"></span><span class="ink-splash" aria-hidden="true"><i></i><i></i><i></i></span><span class="ink-knob" aria-hidden="true"></span></button>
+      <button class="icon-btn lang-btn" type="button" data-lang-toggle data-ar-aria="تغيير اللغة" data-en-aria="Change language" aria-label="تغيير اللغة">EN</button>
+      <a class="tg-account" href="download.html" data-ar-aria="حسابك" data-en-aria="Your account" aria-label="حسابك">
+        <svg class="ic" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.7-3 3-4.6 6-4.6s5.3 1.6 6 4.6"/></svg>
+        <svg class="ic" viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="tg-wrap">
 <section id="ny27" dir="rtl" aria-label="عد تنازلي لسنة 2027">
   <canvas id="ny27-canvas" aria-hidden="true"></canvas>
   <div class="ny27-ring" aria-hidden="true"></div>
@@ -127,111 +197,12 @@
       <div class="ny27-cell"><div class="ny27-num" id="ny27-s">00</div><div class="ny27-lab" data-ar="ثانية" data-en="Seconds">ثانية</div></div>
     </div>
     <div class="ny27-done" id="ny27-done" aria-live="polite">
-      <div class="ny27-done-title" data-ar="كل سنة وأنت طيب 🤍" data-en="Happy New Year 🤍">كل سنة وأنت طيب 🤍</div>
-      <div class="ny27-done-sub" data-ar="أهلاً بـ 2027" data-en="Hello, 2027">أهلاً بـ 2027</div>
+      <div class="ny27-done-title">2027 HAPPY NEW YEAR</div>
+      <div class="ny27-done-sub">كل سنة وأنت طيب 🤍</div>
     </div>
-    <div class="ny27-note" data-ar="بالتوقيت المصري · منتصف الليل" data-en="Egypt time · midnight">بالتوقيت المصري · منتصف الليل</div>
+    <div class="ny27-note" data-ar="بالتوقيت المحلي لجهازك · منتصف الليل" data-en="Your device's local time · midnight">بالتوقيت المحلي لجهازك · منتصف الليل</div>
     <span class="ny27-brand">TAB.GO</span>
   </div>
-  <script>
-  (function(){
-    var TARGET = Date.UTC(2026,11,31,22,0,0); /* 2027-01-01 00:00 بتوقيت مصر (UTC+2) */
-    var root = document.getElementById('ny27');
-    if(!root) return;
-    var el = {d:document.getElementById('ny27-d'),h:document.getElementById('ny27-h'),m:document.getElementById('ny27-m'),s:document.getElementById('ny27-s')};
-    var done=false, lastSec=-1;
-    function p2(n){return n<10?'0'+n:''+n;}
-    function celebrate(){
-      if(done) return; done=true;
-      root.classList.add('ny27-celebrate');
-      if(window.ny27Confetti) window.ny27Confetti();
-    }
-    function tick(){
-      var left = TARGET - Date.now();
-      if(left <= 0){ celebrate(); return; }
-      var total = Math.floor(left/1000);
-      var d = Math.floor(total/86400);
-      var h = Math.floor((total%86400)/3600);
-      var m = Math.floor((total%3600)/60);
-      var s = total%60;
-      el.d.textContent = d < 10 ? '0'+d : ''+d;
-      el.h.textContent = p2(h);
-      el.m.textContent = p2(m);
-      el.s.textContent = p2(s);
-      if(s !== lastSec){
-        lastSec = s;
-        el.s.classList.add('ny27-tick');
-        setTimeout(function(){ el.s.classList.remove('ny27-tick'); }, 190);
-      }
-    }
-    tick();
-    setInterval(tick, 250);
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
-
-    var cv = document.getElementById('ny27-canvas');
-    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var W=0,H=0,dots=[],confetti=[],raf=null;
-    function size(){
-      if(!cv) return;
-      var r = cv.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio||1, 2);
-      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-    }
-    function seed(){
-      dots = [];
-      var n = W < 520 ? 26 : 44;
-      for(var i=0;i<n;i++){
-        dots.push({x:Math.random()*W, y:Math.random()*H, r:.6+Math.random()*1.7,
-          vy:-(.10+Math.random()*.30), vx:(Math.random()-.5)*.12,
-          a:.25+Math.random()*.5, ph:Math.random()*Math.PI*2, gold: Math.random() < .3});
-      }
-    }
-    function draw(){
-      if(!ctx) return;
-      ctx.clearRect(0,0,W,H);
-      var t = Date.now()/1000;
-      for(var i=0;i<dots.length;i++){
-        var p = dots[i];
-        p.x += p.vx; p.y += p.vy;
-        if(p.y < -6){ p.y = H+6; p.x = Math.random()*W; }
-        if(p.x < -6) p.x = W+6; if(p.x > W+6) p.x = -6;
-        var tw = p.a * (0.62 + 0.38*Math.sin(t*1.4 + p.ph));
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fillStyle = p.gold ? 'rgba(245,198,107,'+tw.toFixed(3)+')' : 'rgba(80,220,160,'+tw.toFixed(3)+')';
-        ctx.fill();
-      }
-      for(var j=confetti.length-1;j>=0;j--){
-        var c = confetti[j];
-        c.vy += .045; c.x += c.vx; c.y += c.vy; c.rot += c.vr; c.life--;
-        ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(c.rot);
-        ctx.fillStyle = c.color; ctx.globalAlpha = Math.max(0, Math.min(1, c.life/60));
-        ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h); ctx.restore();
-        if(c.life <= 0 || c.y > H+30) confetti.splice(j,1);
-      }
-      raf = requestAnimationFrame(draw);
-    }
-    window.ny27Confetti = function(){
-      if(!ctx) return;
-      confetti = [];
-      for(var i=0;i<110;i++){
-        confetti.push({x:W/2 + (Math.random()-.5)*W*.7, y:H*.45 + (Math.random()-.5)*30,
-          vx:(Math.random()-.5)*3.1, vy:-(2.2+Math.random()*3.4),
-          w:3+Math.random()*5, h:4+Math.random()*7, rot:Math.random()*6.28, vr:(Math.random()-.5)*.28,
-          life:90+Math.random()*90,
-          color: Math.random()<.5 ? '#10b981' : (Math.random()<.6 ? '#f5c66b' : '#ffffff')});
-      }
-    };
-    if(ctx){
-      size(); seed(); draw();
-      var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(function(){ size(); seed(); }, 180); });
-      if(reduce && raf){ cancelAnimationFrame(raf); raf=null; }
-    }
-    if(Date.now() >= TARGET){ celebrate(); }
-  })();
-  </script>
 </section>
 
     <section class="tg-hero">
@@ -383,5 +354,235 @@
   }
 })();
 </script>
+
+<canvas id="ny27-fw" aria-hidden="true"></canvas>
+<div id="ny27-greet" aria-live="polite">
+  <div class="ny27-greet-inner">
+    <div class="ny27-year">2027</div>
+    <div class="ny27-hny">HAPPY NEW YEAR</div>
+    <div class="ny27-ar">كل سنة وأنت طيب 🤍</div>
+  </div>
+</div>
+<button id="ny27-sound" type="button" aria-pressed="false" aria-label="تشغيل الصوت">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="ny27-wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="ny27-x" d="M17 9.5l4 5M21 9.5l-4 5" style="display:none"/></svg>
+  <span>شغّل الصوت</span>
+</button>
+<script>
+(function(){
+  var root   = document.getElementById('ny27');
+  var bg     = document.getElementById('ny27-bg');
+  var vid    = document.getElementById('ny27-video');
+  var btn    = document.getElementById('ny27-sound');
+  var greet  = document.getElementById('ny27-greet');
+  var fw     = document.getElementById('ny27-fw');
+  if(!root) return;
+
+  /* ---------- الهدف: منتصف ليل 2027 بتوقيت جهاز الزائر ---------- */
+  var TARGET = window.NY27_TARGET || new Date(2027,0,1,0,0,0,0).getTime();
+
+  /* ---------- خلفية الفيديو ---------- */
+  var mobile = (window.matchMedia && window.matchMedia('(max-width:760px)').matches)
+            || (navigator.connection && navigator.connection.saveData);
+  var VSRC = mobile ? 'assets/ny2027/bg-480.mp4' : 'assets/ny2027/bg-854.mp4';
+  if(vid){
+    vid.src = VSRC;
+    vid.addEventListener('error', function(){ bg.classList.add('ny27-novideo'); });
+    try { var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){}
+  }
+
+  /* ---------- الصوت (أغنية الفيديو نفسها) ---------- */
+  var userMuted = false;
+  function paintBtn(on){
+    if(!btn) return;
+    btn.classList.toggle('ny27-playing', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'إيقاف الصوت' : 'تشغيل الصوت');
+    btn.querySelector('span').textContent = on ? 'إيقاف الصوت' : 'شغّل الصوت';
+    var w = btn.querySelector('.ny27-wave'), x = btn.querySelector('.ny27-x');
+    if(w) w.style.display = on ? '' : 'none';
+    if(x) x.style.display = on ? 'none' : '';
+    if(on) btn.classList.remove('ny27-hint');
+  }
+  function unlock(){
+    if(!vid) return;
+    vid.muted = false;
+    var p = null;
+    try { p = vid.play(); } catch(e){}
+    if(p && p.then){
+      p.then(function(){ paintBtn(true); }).catch(function(){
+        /* المتصفح رفض التشغيل بصوت: نرجّع الفيديو يشتغل صامت وننبه على الزرار */
+        try { vid.muted = true; var q = vid.play(); if(q && q.catch) q.catch(function(){}); } catch(e){}
+        paintBtn(false);
+        if(btn) btn.classList.add('ny27-hint');
+      });
+    }
+    else paintBtn(true);
+  }
+  function mute(){ if(!vid) return; vid.muted = true; paintBtn(false); }
+  paintBtn(false);
+
+  var gestureDone = false;
+  document.addEventListener('pointerdown', function(e){
+    if(gestureDone) return;
+    if(btn && btn.contains(e.target)) return;
+    gestureDone = true;
+    if(!userMuted) unlock();
+  }, {passive:true});
+  document.addEventListener('keydown', function(){ if(!gestureDone){ gestureDone = true; if(!userMuted) unlock(); } });
+
+  if(btn){
+    btn.addEventListener('click', function(){
+      gestureDone = true;
+      if(vid && vid.muted){ userMuted = false; unlock(); }
+      else { userMuted = true; mute(); }
+    });
+  }
+
+  /* ---------- العد ---------- */
+  var el = {d:document.getElementById('ny27-d'),h:document.getElementById('ny27-h'),m:document.getElementById('ny27-m'),s:document.getElementById('ny27-s')};
+  var done = false, lastSec = -1;
+  function p2(n){ return n < 10 ? '0'+n : ''+n; }
+  function tick(){
+    var left = TARGET - Date.now();
+    if(left <= 0){ celebrate(); return; }
+    var total = Math.floor(left/1000);
+    var d = Math.floor(total/86400), h = Math.floor((total%86400)/3600),
+        m = Math.floor((total%3600)/60), s = total%60;
+    el.d.textContent = d < 10 ? '0'+d : ''+d;
+    el.h.textContent = p2(h); el.m.textContent = p2(m); el.s.textContent = p2(s);
+    if(s !== lastSec){
+      lastSec = s;
+      el.s.classList.add('ny27-tick');
+      setTimeout(function(){ el.s.classList.remove('ny27-tick'); }, 190);
+    }
+  }
+
+  /* ---------- الاحتفال ---------- */
+  function celebrate(){
+    if(done) return; done = true;
+    root.classList.add('ny27-celebrate');
+    if(greet) greet.classList.add('ny27-show');
+    if(fw) fw.classList.add('ny27-on');
+    startFireworks();
+    if(!userMuted) unlock();
+    setTimeout(function(){ if(greet) greet.classList.add('ny27-fade'); }, 26000);
+    setTimeout(function(){ if(greet) greet.style.display = 'none'; }, 28000);
+  }
+
+  /* ---------- جزيئات الكارت ---------- */
+  var cv = document.getElementById('ny27-canvas');
+  var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dots=[],raf=null;
+  function size(){
+    if(!cv) return;
+    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function seed(){
+    dots = [];
+    var n = W < 520 ? 24 : 40;
+    for(var i=0;i<n;i++){
+      dots.push({x:Math.random()*W, y:Math.random()*H, r:.6+Math.random()*1.6,
+        vy:-(.10+Math.random()*.28), vx:(Math.random()-.5)*.12,
+        a:.22+Math.random()*.45, ph:Math.random()*Math.PI*2, gold:Math.random()<.3});
+    }
+  }
+  function drawDots(){
+    if(!ctx) return;
+    ctx.clearRect(0,0,W,H);
+    var t = Date.now()/1000;
+    for(var i=0;i<dots.length;i++){
+      var p = dots[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.y < -6){ p.y = H+6; p.x = Math.random()*W; }
+      if(p.x < -6) p.x = W+6; if(p.x > W+6) p.x = -6;
+      var tw = p.a * (0.62 + 0.38*Math.sin(t*1.4 + p.ph));
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.gold ? 'rgba(245,198,107,'+tw.toFixed(3)+')' : 'rgba(80,220,160,'+tw.toFixed(3)+')';
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(drawDots);
+  }
+  if(ctx){ size(); seed(); drawDots(); if(reduce && raf){ cancelAnimationFrame(raf); raf = null; } }
+
+  /* ---------- الصواريخ ---------- */
+  var fctx = fw && fw.getContext ? fw.getContext('2d') : null;
+  var FW=0, FH=0, parts=[], fwRaf=null, fwOn=false, lastLaunch=0, launched=0;
+  var PALETTE = ['#ffd166','#ef476f','#06d6a0','#4cc9f0','#ffffff','#c77dff'];
+  function fsize(){
+    if(!fw) return;
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    FW = Math.max(1, window.innerWidth); FH = Math.max(1, window.innerHeight);
+    fw.width = Math.round(FW*dpr); fw.height = Math.round(FH*dpr);
+    fctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function launch(){
+    var x = FW*(0.14 + Math.random()*0.72);
+    parts.push({type:'r', x:x, y:FH+8, vx:(Math.random()-.5)*0.6, vy:-(FH*0.0135 + Math.random()*FH*0.004),
+      life:52+Math.random()*22, max:74, color:PALETTE[(Math.random()*PALETTE.length)|0], w:2.2});
+  }
+  function explode(x,y,color){
+    var n = 62 + ((Math.random()*30)|0), sp = 2.1 + Math.random()*2.4;
+    for(var i=0;i<n;i++){
+      var a = (i/n)*Math.PI*2 + Math.random()*0.08, v = sp*(0.55+Math.random()*0.75);
+      parts.push({type:'s', x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v,
+        life:62+Math.random()*46, max:108, color: Math.random()<0.22 ? '#ffffff' : color, w:1.9});
+    }
+  }
+  function fdraw(){
+    if(!fctx) return;
+    fctx.clearRect(0,0,FW,FH);
+    for(var i=parts.length-1;i>=0;i--){
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.type === 's'){ p.vy += 0.052; p.vx *= 0.987; p.vy *= 0.987; }
+      p.life--;
+      var k = Math.max(0, p.life/p.max);
+      if(p.type === 'r'){
+        fctx.strokeStyle = 'rgba(255,255,255,'+(0.55*k).toFixed(3)+')';
+        fctx.lineWidth = p.w;
+        fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(p.x - p.vx*2.4, p.y - p.vy*2.4); fctx.stroke();
+        if(p.life <= 0){ explode(p.x, p.y, p.color); parts.splice(i,1); continue; }
+      } else {
+        fctx.strokeStyle = p.color;
+        fctx.globalAlpha = Math.max(0, k);
+        fctx.lineWidth = p.w;
+        fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(p.x - p.vx*1.8, p.y - p.vy*1.8); fctx.stroke();
+        fctx.globalAlpha = 1;
+        if(p.life <= 0) parts.splice(i,1);
+      }
+    }
+    var now = Date.now();
+    var gap = launched < 26 ? 720 : 2100;
+    if(now - lastLaunch > gap && parts.length < 900){ lastLaunch = now; launched++; launch(); }
+    fwRaf = requestAnimationFrame(fdraw);
+  }
+  function startFireworks(){
+    if(!fctx || fwOn) return;
+    fwOn = true; fsize(); lastLaunch = 0;
+    if(reduce){ /* حركة مخففة: دفعة واحدة ثابتة */
+      explode(FW*0.35, FH*0.42, '#ffd166'); explode(FW*0.66, FH*0.36, '#06d6a0');
+      fdraw(); if(fwRaf){ cancelAnimationFrame(fwRaf); fwRaf = null; }
+      return;
+    }
+    fdraw();
+  }
+  window.addEventListener('resize', function(){
+    var rz; clearTimeout(rz);
+    rz = setTimeout(function(){ if(ctx){ size(); seed(); } if(fwOn) fsize(); }, 180);
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) tick();
+  });
+
+  tick();
+  setInterval(tick, 250);
+  if(Date.now() >= TARGET) celebrate();
+})();
+</script>
+
 </body>
 </html>
