@@ -54,6 +54,186 @@
 </header>
 <main>
   <div class="tg-wrap">
+<style id="ny27-style">
+  #ny27{position:relative;isolation:isolate;overflow:hidden;margin:18px 0 0;padding:24px 18px 26px;
+    border-radius:26px;border:1px solid rgba(255,255,255,.10);
+    background:
+      radial-gradient(760px 300px at 84% -30%, rgba(90,120,255,.30), transparent 62%),
+      radial-gradient(620px 260px at 8% 130%, rgba(16,185,129,.22), transparent 66%),
+      radial-gradient(420px 220px at 50% -10%, rgba(245,198,107,.10), transparent 70%),
+      linear-gradient(160deg,#151a2b 0%,#101422 46%,#0b0d14 100%);
+    color:#fff;font-family:var(--font-head,'Cairo','Tajawal',system-ui,sans-serif);
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  #ny27 *{box-sizing:border-box}
+  #ny27 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9}
+  #ny27 .ny27-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;text-align:center}
+  #ny27 .ny27-eyebrow{display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:12px;font-weight:700;color:#c9d3ee;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+  #ny27 .ny27-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:ny27-pulse 2.4s ease-out infinite}
+  @keyframes ny27-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  #ny27 h2.ny27-title{margin:14px 0 4px;font-size:clamp(16px,4.2vw,21px);font-weight:800;color:#f3f6ff;letter-spacing:-.01em}
+  #ny27 .ny27-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px auto 0;max-width:620px}
+  #ny27 .ny27-cell{position:relative;border-radius:16px;padding:12px 4px 10px;
+    background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 14px 34px -18px rgba(0,0,0,.85)}
+  #ny27 .ny27-cell::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:0;
+    background:radial-gradient(120% 70% at 50% -20%, rgba(16,185,129,.20), transparent 62%)}
+  #ny27 .ny27-num{position:relative;z-index:1;font-size:clamp(26px,8.4vw,54px);line-height:1;font-weight:900;
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+    background:linear-gradient(180deg,#ffffff 30%,#eef4ff 62%,#c3f0da 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 0 18px rgba(16,185,129,.36));transition:transform .18s ease}
+  #ny27 .ny27-num.ny27-tick{transform:scale(1.055)}
+  #ny27 .ny27-lab{position:relative;z-index:1;margin-top:7px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);
+    font-size:clamp(10px,2.9vw,13px);font-weight:700;color:#bcc8e4;letter-spacing:.01em}
+  #ny27 .ny27-note{margin-top:14px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:12px;color:#9aa8c8;font-weight:600}
+  #ny27 .ny27-brand{display:block;margin-top:6px;font-size:10px;letter-spacing:.34em;color:rgba(255,255,255,.40);font-weight:800}
+  #ny27 .ny27-done{display:none;padding:6px 0 2px;min-height:186px;flex-direction:column;justify-content:center;align-items:center}
+  #ny27.ny27-celebrate .ny27-done{display:flex;animation:ny27-in .9s cubic-bezier(.2,.9,.2,1) both}
+  #ny27.ny27-celebrate .ny27-grid,#ny27.ny27-celebrate h2.ny27-title,#ny27.ny27-celebrate .ny27-note{display:none}
+  @keyframes ny27-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  #ny27 .ny27-done-title{font-size:clamp(22px,6.6vw,38px);font-weight:900;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#ffffff,#e9fff4 58%,#8ee0ab);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;animation:ny27-glow 3.4s ease-in-out infinite}
+  @keyframes ny27-glow{0%,100%{filter:drop-shadow(0 0 10px rgba(16,185,129,.25))}50%{filter:drop-shadow(0 0 24px rgba(16,185,129,.5))}}
+  #ny27 .ny27-done-sub{margin-top:10px;font-family:var(--font-body,'Tajawal',system-ui,sans-serif);font-size:clamp(13px,3.6vw,16px);color:#c6d3ec;font-weight:600}
+  #ny27 .ny27-ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;
+    border:1px solid rgba(16,185,129,.35);opacity:0;z-index:0;pointer-events:none}
+  #ny27.ny27-celebrate .ny27-ring{animation:ny27-ring 3.6s ease-out infinite}
+  @keyframes ny27-ring{0%{transform:scale(.4);opacity:.55}100%{transform:scale(2.2);opacity:0}}
+  @media (min-width:640px){
+    #ny27{padding:32px 26px 32px;border-radius:26px}
+    #ny27 .ny27-grid{gap:14px;margin-top:20px}
+    #ny27 .ny27-cell{border-radius:20px;padding:18px 8px 14px}
+    #ny27 h2.ny27-title{margin-top:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #ny27 .ny27-dot,#ny27 .ny27-done-title,#ny27.ny27-celebrate .ny27-ring{animation:none}
+    #ny27 .ny27-num{transition:none}
+  }
+</style>
+<section id="ny27" dir="rtl" aria-label="عد تنازلي لسنة 2027">
+  <canvas id="ny27-canvas" aria-hidden="true"></canvas>
+  <div class="ny27-ring" aria-hidden="true"></div>
+  <div class="ny27-inner">
+    <div class="ny27-eyebrow"><span class="ny27-dot"></span><span data-ar="تاب جو · ليلة رأس السنة" data-en="TAB.GO · New Year's Eve">تاب جو · ليلة رأس السنة</span></div>
+    <h2 class="ny27-title" data-ar="باقي على 2027" data-en="Counting down to 2027">باقي على 2027</h2>
+    <div class="ny27-grid" role="timer" aria-live="off">
+      <div class="ny27-cell"><div class="ny27-num" id="ny27-d">00</div><div class="ny27-lab" data-ar="يوم" data-en="Days">يوم</div></div>
+      <div class="ny27-cell"><div class="ny27-num" id="ny27-h">00</div><div class="ny27-lab" data-ar="ساعة" data-en="Hours">ساعة</div></div>
+      <div class="ny27-cell"><div class="ny27-num" id="ny27-m">00</div><div class="ny27-lab" data-ar="دقيقة" data-en="Minutes">دقيقة</div></div>
+      <div class="ny27-cell"><div class="ny27-num" id="ny27-s">00</div><div class="ny27-lab" data-ar="ثانية" data-en="Seconds">ثانية</div></div>
+    </div>
+    <div class="ny27-done" id="ny27-done" aria-live="polite">
+      <div class="ny27-done-title" data-ar="كل سنة وأنت طيب 🤍" data-en="Happy New Year 🤍">كل سنة وأنت طيب 🤍</div>
+      <div class="ny27-done-sub" data-ar="أهلاً بـ 2027" data-en="Hello, 2027">أهلاً بـ 2027</div>
+    </div>
+    <div class="ny27-note" data-ar="بالتوقيت المصري · منتصف الليل" data-en="Egypt time · midnight">بالتوقيت المصري · منتصف الليل</div>
+    <span class="ny27-brand">TAB.GO</span>
+  </div>
+  <script>
+  (function(){
+    var TARGET = Date.UTC(2026,11,31,22,0,0); /* 2027-01-01 00:00 بتوقيت مصر (UTC+2) */
+    var root = document.getElementById('ny27');
+    if(!root) return;
+    var el = {d:document.getElementById('ny27-d'),h:document.getElementById('ny27-h'),m:document.getElementById('ny27-m'),s:document.getElementById('ny27-s')};
+    var done=false, lastSec=-1;
+    function p2(n){return n<10?'0'+n:''+n;}
+    function celebrate(){
+      if(done) return; done=true;
+      root.classList.add('ny27-celebrate');
+      if(window.ny27Confetti) window.ny27Confetti();
+    }
+    function tick(){
+      var left = TARGET - Date.now();
+      if(left <= 0){ celebrate(); return; }
+      var total = Math.floor(left/1000);
+      var d = Math.floor(total/86400);
+      var h = Math.floor((total%86400)/3600);
+      var m = Math.floor((total%3600)/60);
+      var s = total%60;
+      el.d.textContent = d < 10 ? '0'+d : ''+d;
+      el.h.textContent = p2(h);
+      el.m.textContent = p2(m);
+      el.s.textContent = p2(s);
+      if(s !== lastSec){
+        lastSec = s;
+        el.s.classList.add('ny27-tick');
+        setTimeout(function(){ el.s.classList.remove('ny27-tick'); }, 190);
+      }
+    }
+    tick();
+    setInterval(tick, 250);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
+
+    var cv = document.getElementById('ny27-canvas');
+    var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W=0,H=0,dots=[],confetti=[],raf=null;
+    function size(){
+      if(!cv) return;
+      var r = cv.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio||1, 2);
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function seed(){
+      dots = [];
+      var n = W < 520 ? 26 : 44;
+      for(var i=0;i<n;i++){
+        dots.push({x:Math.random()*W, y:Math.random()*H, r:.6+Math.random()*1.7,
+          vy:-(.10+Math.random()*.30), vx:(Math.random()-.5)*.12,
+          a:.25+Math.random()*.5, ph:Math.random()*Math.PI*2, gold: Math.random() < .3});
+      }
+    }
+    function draw(){
+      if(!ctx) return;
+      ctx.clearRect(0,0,W,H);
+      var t = Date.now()/1000;
+      for(var i=0;i<dots.length;i++){
+        var p = dots[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.y < -6){ p.y = H+6; p.x = Math.random()*W; }
+        if(p.x < -6) p.x = W+6; if(p.x > W+6) p.x = -6;
+        var tw = p.a * (0.62 + 0.38*Math.sin(t*1.4 + p.ph));
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = p.gold ? 'rgba(245,198,107,'+tw.toFixed(3)+')' : 'rgba(80,220,160,'+tw.toFixed(3)+')';
+        ctx.fill();
+      }
+      for(var j=confetti.length-1;j>=0;j--){
+        var c = confetti[j];
+        c.vy += .045; c.x += c.vx; c.y += c.vy; c.rot += c.vr; c.life--;
+        ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(c.rot);
+        ctx.fillStyle = c.color; ctx.globalAlpha = Math.max(0, Math.min(1, c.life/60));
+        ctx.fillRect(-c.w/2,-c.h/2,c.w,c.h); ctx.restore();
+        if(c.life <= 0 || c.y > H+30) confetti.splice(j,1);
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    window.ny27Confetti = function(){
+      if(!ctx) return;
+      confetti = [];
+      for(var i=0;i<110;i++){
+        confetti.push({x:W/2 + (Math.random()-.5)*W*.7, y:H*.45 + (Math.random()-.5)*30,
+          vx:(Math.random()-.5)*3.1, vy:-(2.2+Math.random()*3.4),
+          w:3+Math.random()*5, h:4+Math.random()*7, rot:Math.random()*6.28, vr:(Math.random()-.5)*.28,
+          life:90+Math.random()*90,
+          color: Math.random()<.5 ? '#10b981' : (Math.random()<.6 ? '#f5c66b' : '#ffffff')});
+      }
+    };
+    if(ctx){
+      size(); seed(); draw();
+      var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(function(){ size(); seed(); }, 180); });
+      if(reduce && raf){ cancelAnimationFrame(raf); raf=null; }
+    }
+    if(Date.now() >= TARGET){ celebrate(); }
+  })();
+  </script>
+</section>
+
     <section class="tg-hero">
       <div class="tg-hero-card">
         <div class="tg-hero-copy">
